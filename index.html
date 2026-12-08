@@ -4,41 +4,47 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>เสี่ยซ่อมให้ · Maintenance SaaS</title>
-<meta name="claude:search" content="หน้าเว็บสรุปโปรเจกต์ เสี่ยซ่อมให้ (Sia Sorm Hai) ระบบ Maintenance Management SaaS หรือ CMMS บนคลาวด์ โทนดำแดง มีภาพมือถือ แอปแจ้งซ่อม QR code และเฟืองหมุน ครอบคลุม modules, business model, รายได้, ต้นทุน และตัวคำนวณระยะคืนทุน">
+<meta name="claude:search" content="หน้าเว็บสรุปโปรเจกต์ เสี่ยซ่อมให้ (Sia Sorm Hai) โปรแกรมจัดการงานซ่อมบำรุงแบบเช่าใช้รายเดือน โทนดำแดง อธิบายด้วยภาษาง่าย มีหัวข้อเราทำอะไร ขั้นตอนการซ่อม ผู้ใช้ 6 กลุ่มพร้อมความต้องการ หน้าจอระบบจำลอง แพ็กเกจราคา โมเดลธุรกิจ ตัวคำนวณการคืนทุน และหัวข้อคำศัพท์ที่ชี้แล้วเห็นคำอธิบาย">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: bold, sharp, a little cheeky — a workshop with a boss who gets things fixed
+/* VOICE: bold, sharp, plain-spoken — explains to someone who has never run a maintenance team
    IDEA: a red-and-black service tag on a toolbox; scan, fix, done
    PICTURE: phone running the app, a scannable QR job tag, spinning gear and wrench
    COLOUR+TYPE: near-black, signal red, white; Chakra Petch + IBM Plex Sans Thai
    LAYOUT: hard-edged black panels cut by red bands */
-:root{color-scheme:dark;--bg:#0b0b0c;--p:#141416;--p2:#1c1c1f;--ink:#f4f4f5;--mut:#a1a1aa;--r:#e5161d;--r2:#ff3b3f;--line:#2a2a2e}
+:root{color-scheme:dark;--bg:#0b0b0c;--p:#141416;--p2:#1c1c1f;--ink:#f4f4f5;--mut:#a1a1aa;--r:#e5161d;--r2:#ff3b3f;--y:#ffd60a;--line:#2a2a2e}
+mark{background:var(--y);color:#0b0b0c;padding:0 .25em;-webkit-box-decoration-break:clone;box-decoration-break:clone}.yl{color:var(--y)}
+.haz{height:12px;background:repeating-linear-gradient(-45deg,var(--y) 0 14px,#0b0b0c 14px 28px)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 'IBM Plex Sans Thai',system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.hd{font-family:'Chakra Petch','IBM Plex Sans Thai',sans-serif;font-weight:700;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 'IBM Plex Sans Thai',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.hd{font-family:'Chakra Petch','IBM Plex Sans Thai',sans-serif;font-weight:700;line-height:1.15;text-wrap:balance;margin:0 0 .5em}
 h2{font-size:clamp(28px,3.6vw,42px)}h3{font-size:19px}h2 em{font-style:normal;color:var(--r2)}
 p{margin:0 0 1em;max-width:70ch}.mut{color:var(--mut)}.small{font-size:13.5px}
-.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,5vw,84px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
 .scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:64px;scroll-behavior:smooth}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
 .box{background:var(--p);border:1px solid var(--line);padding:20px;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)}
 .box p:last-child{margin:0}
-button{font:600 15px 'Chakra Petch',sans-serif;min-height:44px;border:0;background:var(--r);color:#fff;padding:0 18px;cursor:pointer;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
-button:hover{background:var(--r2)}
-button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--r2);outline-offset:3px}
-.js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.js .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+.ic{width:22px;height:22px;stroke:var(--r2);flex:none}
+[data-lucide]{display:inline-block;width:22px;height:22px}
+button{font:600 15px 'Chakra Petch','IBM Plex Sans Thai',sans-serif;min-height:44px;border:0;background:var(--r);color:#fff;padding:0 18px;cursor:pointer;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
+button:focus-visible,input:focus-visible,a:focus-visible,.t:focus-visible{outline:3px solid var(--r2);outline-offset:3px}
+.t{border-bottom:1.5px dotted var(--r2);cursor:help}
+#tip{position:fixed;z-index:50;max-width:min(300px,86vw);background:#fff;color:#0b0b0c;font-size:14px;line-height:1.5;padding:10px 12px;pointer-events:none;opacity:0;transition:opacity .15s;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+#tip b{display:block;color:var(--r)}#tip.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 </style>
-<script>document.documentElement.classList.add('js');new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<div id="tip" role="tooltip"></div>
 
 <style>
 nav{position:sticky;top:0;z-index:9;background:rgba(11,11,12,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav .in{display:flex;align-items:center;gap:16px;padding:0 max(5vw,16px);max-width:1340px;margin:0 auto}
-.logo{display:flex;align-items:center;gap:8px;font:700 18px 'Chakra Petch',sans-serif;white-space:nowrap;color:var(--ink);text-decoration:none}
+.logo{flex:none;display:flex;align-items:center;gap:8px;font:700 18px 'Chakra Petch','IBM Plex Sans Thai',sans-serif;white-space:nowrap;color:var(--ink);text-decoration:none}
 .logo i{width:26px;height:26px;background:var(--r);display:grid;place-items:center;clip-path:polygon(0 0,75% 0,100% 25%,100% 100%,0 100%)}
 nav .scroll{display:flex;gap:2px;padding:8px 0}
 nav .scroll a{color:var(--mut);text-decoration:none;font-size:14px;padding:10px 11px;white-space:nowrap}
@@ -48,49 +54,49 @@ nav .scroll a:hover{color:#fff;box-shadow:inset 0 -2px var(--r)}
 <nav aria-label="หัวข้อ"><div class="in">
 <a class="logo" href="#top"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M22 6.5a5.5 5.5 0 0 1-7.6 5.1L5.6 20.4a2 2 0 0 1-2.9-2.9l8.8-8.8A5.5 5.5 0 0 1 17.5 1l-3.3 3.3.9 3.6 3.6.9L22 5.5z"/></svg></i>เสี่ยซ่อมให้</a>
 <div class="scroll">
-<a href="#what">คืออะไร</a><a href="#who">เพื่อใคร</a><a href="#target">กลุ่มเป้าหมาย</a><a href="#modules">Modules</a><a href="#bm">Business Model</a><a href="#revenue">รายได้</a><a href="#cost">ต้นทุน</a><a href="#payback">คืนทุน</a><a href="#verdict">คุ้มไหม</a>
+<a href="#what">What we do</a><a href="#how">How it works</a><a href="#pain">Pain points</a><a href="#persona">Personas</a><a href="#target">Customers</a><a href="#features">Features</a><a href="#screens">Mockup</a><a href="#price">Pricing</a><a href="#bm">Business model</a><a href="#cost">Cost</a><a href="#payback">Payback</a><a href="#verdict">Worth it?</a><a href="#glossary">Glossary</a>
 </div></div></nav>
 
 <style>
 .hero{position:relative;overflow:hidden;padding:clamp(32px,5vw,72px) max(5vw,16px) clamp(40px,5vw,72px);background:radial-gradient(900px 500px at 78% 40%,rgba(229,22,29,.28),transparent 60%),var(--bg)}
 .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;opacity:.35;mask-image:linear-gradient(90deg,transparent,#000 60%)}
 .hgrid{position:relative;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,56px);align-items:center}
-.chip{display:inline-flex;gap:8px;align-items:center;font:600 13.5px 'Chakra Petch',sans-serif;color:var(--r2);border:1px solid var(--r);padding:5px 12px;margin-bottom:18px}
+.chip{display:inline-flex;gap:8px;align-items:center;font:600 13.5px 'Chakra Petch','IBM Plex Sans Thai',sans-serif;color:var(--r2);border:1px solid var(--r);padding:5px 12px;margin-bottom:18px}
 .chip b{width:8px;height:8px;background:var(--r2);border-radius:50%}
-@keyframes blink{50%{opacity:.2}}
 .hero h1{font-size:clamp(52px,8vw,104px);line-height:.95;margin-bottom:6px}
 .hero h1 span{color:var(--r)}
-.en{font:700 clamp(18px,2.2vw,24px) 'Chakra Petch',sans-serif;color:var(--mut);margin-bottom:18px}
+.en{font:700 clamp(18px,2.2vw,24px) 'Chakra Petch','IBM Plex Sans Thai',sans-serif;color:var(--mut);margin-bottom:18px}
 .en b{color:#fff}
-.lead{font-size:17.5px;color:#d4d4d8}
-.desc{margin-top:22px;border-left:4px solid var(--r);background:var(--p);padding:16px 18px}
-.desc p{font-size:15px;margin:0 0 12px;color:#d4d4d8}
-.desc .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-/* stage */
+.lead{font-size:18px;color:#d4d4d8}
+.hcta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.hcta a{font:600 15px 'Chakra Petch','IBM Plex Sans Thai',sans-serif;text-decoration:none;color:#fff;background:var(--r);padding:12px 18px;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
+.hcta a.g{background:transparent;box-shadow:inset 0 0 0 1px #52525b}
 .stage{position:relative;height:560px}
-.phone{position:absolute;left:50%;top:10px;transform:translateX(-46%) rotate(4deg);width:262px;height:528px;background:#050505;border:2px solid #333;border-radius:38px;padding:12px;box-shadow:0 40px 60px -20px rgba(0,0,0,.8),0 0 0 6px #18181b;animation:float 6s ease-in-out infinite}
-@keyframes float{50%{transform:translateX(-46%) rotate(4deg) translateY(-12px)}}
+.phone{position:absolute;left:50%;top:10px;transform:translateX(-46%) rotate(4deg);width:262px;height:528px;background:#050505;border:2px solid #333;border-radius:38px;padding:12px;box-shadow:0 40px 60px -20px rgba(0,0,0,.8),0 0 0 6px #18181b}
+.phw{position:absolute;inset:0}
+.float{animation:float 6s ease-in-out infinite}
+@keyframes float{50%{translate:0 -12px}}
 .scr{height:100%;border-radius:28px;background:#121214;overflow:hidden;font-size:13px}
 .sbar{display:flex;justify-content:space-between;padding:10px 18px 6px;font-size:11.5px;color:var(--mut)}
-.apph{background:var(--r);padding:12px 16px 14px;font:700 16px 'Chakra Petch',sans-serif}
+.apph{background:var(--r);padding:12px 16px 14px;font:700 16px 'Chakra Petch','IBM Plex Sans Thai',sans-serif}
 .apph small{display:block;font:400 11.5px 'IBM Plex Sans Thai',sans-serif}
 .wo{margin:12px;background:var(--p2);border-radius:14px;padding:12px}
-.wo .t{display:flex;justify-content:space-between;color:var(--mut);font-size:11.5px}
+.wo .tt{display:flex;justify-content:space-between;color:var(--mut);font-size:11.5px}
 .wo .nm{font:700 15px 'Chakra Petch','IBM Plex Sans Thai',sans-serif;margin:4px 0 2px}
 .pill{font-size:11px;padding:1px 8px;border-radius:999px;background:var(--r);color:#fff;white-space:nowrap}
 .steps{list-style:none;margin:8px 0 0;padding:0}
 .steps li{display:flex;gap:8px;align-items:center;padding:5px 0;font-size:12.5px;color:var(--mut)}
 .dot{flex:none;width:16px;height:16px;border-radius:50%;border:2px solid #3f3f46;transition:.4s}
 .steps li.on{color:#fff}.steps li.on .dot{background:var(--r);border-color:var(--r)}
-.steps li.now .dot{border-color:var(--r2);animation:ping 1.1s infinite}
-@keyframes ping{50%{box-shadow:0 0 0 6px rgba(255,59,63,.3)}}
+.steps li.now .dot{border-color:var(--r2)}
 .kp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 12px}
 .kp div{background:var(--p2);border-radius:12px;padding:8px 10px;font-size:11px;color:var(--mut)}
-.kp b{display:block;font:700 18px 'Chakra Petch',sans-serif;color:#fff}
-.tag{position:absolute;left:-6px;bottom:-6px;width:200px;background:#fff;color:#0b0b0c;padding:14px 14px 12px;transform:rotate(-7deg);box-shadow:0 24px 50px rgba(0,0,0,.6);animation:sway 5s ease-in-out infinite;clip-path:polygon(0 0,100% 0,100% 100%,14% 100%,0 88%)}
-@keyframes sway{50%{transform:rotate(-4deg) translateY(-6px)}}
+.kp b{display:block;font:700 18px 'Chakra Petch','IBM Plex Sans Thai',sans-serif;color:#fff}
+.tag{position:absolute;left:-6px;bottom:-6px;width:200px;background:#fff;color:#0b0b0c;padding:14px 14px 12px;transform:rotate(-7deg);box-shadow:0 24px 50px rgba(0,0,0,.6);clip-path:polygon(0 0,100% 0,100% 100%,14% 100%,0 88%)}
+.sway{animation:sway 5s ease-in-out infinite}
+@keyframes sway{50%{rotate:3deg;translate:0 -6px}}
 .tag::before{content:"";position:absolute;top:8px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg)}
-.tag .h{font:700 13px 'Chakra Petch',sans-serif;color:var(--r);margin:10px 0 6px;text-align:center}
+.tag .h{font:700 13px 'Chakra Petch','IBM Plex Sans Thai',sans-serif;color:var(--r);margin:10px 0 6px;text-align:center}
 .qrw{position:relative;overflow:hidden}
 .qrw svg{display:block;width:100%;height:auto}
 .scan{position:absolute;left:0;right:0;height:14px;margin-top:-11px;background:linear-gradient(transparent,rgba(255,59,63,.35) 75%,var(--r2) 75%);animation:scan 2.2s ease-in-out infinite}
@@ -102,31 +108,28 @@ nav .scroll a:hover{color:#fff;box-shadow:inset 0 -2px var(--r)}
 .wrench{position:absolute;right:6px;bottom:20px;width:130px;transform-origin:80% 20%;animation:tw 3.4s ease-in-out infinite}
 @keyframes tw{0%,100%{transform:rotate(-20deg)}50%{transform:rotate(8deg)}}
 @media(max-width:900px){.hgrid{grid-template-columns:1fr}.stage{height:540px;max-width:520px;width:100%;margin:0 auto}}
-@media(max-width:480px){.stage{height:470px}.phone{transform:translateX(-30%) rotate(4deg) scale(.86);transform-origin:top center;animation:none}.tag{width:150px;bottom:10px}.gear{width:110px}.gear2{right:-4px;top:110px;width:60px}.wrench{width:96px}}
+@media(max-width:480px){.stage{height:470px}.phone{transform:translateX(-30%) rotate(4deg) scale(.86);transform-origin:top center}.float{animation:none}.tag{width:150px;bottom:10px}.gear{width:110px}.gear2{top:110px;width:60px}.wrench{width:96px}}
 </style>
 <header class="hero" id="top">
 <div class="hgrid">
-<div>
+<div class="hcopy">
 <span class="chip"><b></b>Maintenance Management SaaS</span>
 <h1>เสี่ย<span>ซ่อม</span>ให้</h1>
-<div class="en"><b>SIA SORM HAI</b> · แจ้งปุ๊บ เสี่ยจัดช่างให้ปั๊บ</div>
-<p class="lead">ระบบบริหารงานซ่อมบำรุงบนคลาวด์ สแกน QR ที่ตัวเครื่องเพื่อแจ้งซ่อม ระบบส่งงานให้ช่างบนมือถือ ตั้งรอบ PM อัตโนมัติ คุมอะไหล่ และสรุปรายงานให้ผู้บริหาร จ่ายรายเดือน ไม่ต้องลง server เอง</p>
-<div class="desc">
-<p id="descText">เสี่ยซ่อมให้ (Sia Sorm Hai) คือ Maintenance Management SaaS ระบบบริหารงานซ่อมบำรุงบนคลาวด์สำหรับโรงงาน SME อาคาร โรงแรม และองค์กรที่มีเครื่องจักรหรืออุปกรณ์ต้องดูแล ผู้ใช้แจ้งซ่อมผ่าน QR code หรือ LINE ระบบสร้าง work order และส่งให้ช่างผ่าน mobile app ช่างอัปเดตสถานะ แนบรูป และบันทึกอะไหล่ที่ใช้ ระบบตั้งรอบ PM อัตโนมัติ ตัดสต็อกอะไหล่ และสรุป KPI เช่น downtime, MTTR, MTBF ให้ผู้บริหาร รายได้มาจากค่าสมาชิกรายเดือนตามแพ็กเกจ ค่า setup และ add-on โดยคาดว่าจะคืนทุนภายในประมาณ 1.5–3 ปี</p>
-<div class="row"><span class="small mut">Description สรุปการทำงานคร่าวๆ</span><button type="button" id="copyBtn">คัดลอก</button></div>
-</div>
+<div class="en"><b>SIA SORM HAI</b> · แจ้งปุ๊บ <span class="yl">งานถึงมือช่างปั๊บ</span></div>
+<p class="lead">ตัวช่วยจัดการงานซ่อมสำหรับโรงงาน อาคาร และโรงแรม แค่<mark>สแกน QR ที่ตัวเครื่อง</mark>ก็แจ้งซ่อมได้ งานส่งถึงมือถือช่างทันที ระบบเตือนให้ตรวจเช็กเครื่องตามรอบ และสรุปให้เจ้าของเห็นว่าเงินค่าซ่อมหมดไปกับอะไร จ่ายเป็นรายเดือน ไม่ต้องติดตั้งอะไรเอง</p>
+<div class="hcta"><a href="#what">What we do</a><a class="g" href="#how">How it works</a></div>
 </div>
 
 <div class="stage" aria-label="ภาพตัวอย่าง: แอปบนมือถือ ป้าย QR แจ้งซ่อม เฟือง และประแจ">
 <svg class="gear" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36" fill="none" stroke="#2a2a2e" stroke-width="16" stroke-dasharray="10 8.85"/><circle cx="50" cy="50" r="30" fill="#1c1c1f"/><circle cx="50" cy="50" r="11" fill="#0b0b0c" stroke="#e5161d" stroke-width="3"/></svg>
 <svg class="gear2" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="34" fill="none" stroke="#e5161d" stroke-width="18" stroke-dasharray="9 8.8"/><circle cx="50" cy="50" r="27" fill="#e5161d"/><circle cx="50" cy="50" r="10" fill="#0b0b0c"/></svg>
-<div class="phone"><div class="scr">
+<div class="phw"><div class="phone float"><div class="scr">
 <div class="sbar"><span>09:41</span><span>5G ▮▮▮</span></div>
 <div class="apph">งานของฉัน<small>ช่างต้น · กะเช้า · 3 งานวันนี้</small></div>
 <div class="wo">
-<div class="t"><span>WO-1024 · อาคาร B</span><span class="pill" id="woPill">กำลังซ่อม</span></div>
+<div class="tt"><span>WO-1024 · อาคาร B</span><span class="pill" id="woPill">กำลังซ่อม</span></div>
 <div class="nm">แอร์ห้องประชุม 302 ไม่เย็น</div>
-<div class="small mut" style="font-size:11px">AC-B3-07 · ความสำคัญสูง</div>
+<div class="small mut" style="font-size:11px">AC-B3-07 · ด่วน</div>
 <ol class="steps" id="steps">
 <li><span class="dot"></span>แจ้งซ่อมผ่าน QR</li>
 <li><span class="dot"></span>หัวหน้ามอบงาน</li>
@@ -135,18 +138,18 @@ nav .scroll a:hover{color:#fff;box-shadow:inset 0 -2px var(--r)}
 <li><span class="dot"></span>ปิดงาน · ผู้แจ้งยืนยัน</li>
 </ol>
 </div>
-<div class="kp"><div><b>98%</b>งานเสร็จตรงเวลา</div><div><b>1.6 ชม.</b>MTTR เดือนนี้</div></div>
-</div></div>
-<div class="tag" role="img" aria-label="QR code แจ้งซ่อม สแกนแล้วเปิดหน้านี้">
+<div class="kp"><div><b>98%</b>งานเสร็จตรงเวลา</div><div><b>1.6 ชม.</b>เวลาซ่อมเฉลี่ย</div></div>
+</div></div></div>
+<div class="tag sway" role="img" aria-label="QR code แจ้งซ่อม สแกนแล้วเปิดหน้านี้">
 <div class="h">สแกนเพื่อแจ้งซ่อม</div>
-<div class="qrw"><svg viewBox="-2 -2 37 37" shape-rendering="crispEdges"><rect x="-2" y="-2" width="37" height="37" fill="#fff"/><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM11 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM23 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM29 0h1v1h-1zM30 0h1v1h-1zM31 0h1v1h-1zM32 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM10 1h1v1h-1zM13 1h1v1h-1zM17 1h1v1h-1zM18 1h1v1h-1zM22 1h1v1h-1zM23 1h1v1h-1zM24 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM15 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM23 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM12 3h1v1h-1zM15 3h1v1h-1zM17 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM29 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM19 4h1v1h-1zM21 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM17 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM22 7h1v1h-1zM23 7h1v1h-1zM24 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM21 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM29 8h1v1h-1zM31 8h1v1h-1zM32 8h1v1h-1zM2 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM23 9h1v1h-1zM26 9h1v1h-1zM27 9h1v1h-1zM29 9h1v1h-1zM30 9h1v1h-1zM32 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM13 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM22 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM25 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM29 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM0 11h1v1h-1zM2 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM19 11h1v1h-1zM27 11h1v1h-1zM29 11h1v1h-1zM32 11h1v1h-1zM0 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM22 12h1v1h-1zM24 12h1v1h-1zM25 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM31 12h1v1h-1zM32 12h1v1h-1zM0 13h1v1h-1zM2 13h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM8 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM21 13h1v1h-1zM24 13h1v1h-1zM27 13h1v1h-1zM30 13h1v1h-1zM31 13h1v1h-1zM0 14h1v1h-1zM1 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM24 14h1v1h-1zM26 14h1v1h-1zM28 14h1v1h-1zM29 14h1v1h-1zM0 15h1v1h-1zM1 15h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM18 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM29 15h1v1h-1zM30 15h1v1h-1zM0 16h1v1h-1zM1 16h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM11 16h1v1h-1zM13 16h1v1h-1zM16 16h1v1h-1zM18 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM25 16h1v1h-1zM26 16h1v1h-1zM28 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM0 17h1v1h-1zM1 17h1v1h-1zM2 17h1v1h-1zM4 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM20 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM28 17h1v1h-1zM29 17h1v1h-1zM31 17h1v1h-1zM32 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM15 18h1v1h-1zM21 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM30 18h1v1h-1zM2 19h1v1h-1zM3 19h1v1h-1zM8 19h1v1h-1zM10 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM17 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM28 19h1v1h-1zM31 19h1v1h-1zM1 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM11 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM21 20h1v1h-1zM27 20h1v1h-1zM29 20h1v1h-1zM30 20h1v1h-1zM32 20h1v1h-1zM0 21h1v1h-1zM1 21h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM7 21h1v1h-1zM11 21h1v1h-1zM14 21h1v1h-1zM16 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM23 21h1v1h-1zM26 21h1v1h-1zM30 21h1v1h-1zM32 21h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM16 22h1v1h-1zM18 22h1v1h-1zM23 22h1v1h-1zM26 22h1v1h-1zM28 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM1 23h1v1h-1zM2 23h1v1h-1zM3 23h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM13 23h1v1h-1zM16 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM27 23h1v1h-1zM29 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM17 24h1v1h-1zM20 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM11 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM19 25h1v1h-1zM21 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM29 25h1v1h-1zM0 26h1v1h-1zM1 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM16 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM21 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM9 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM15 27h1v1h-1zM16 27h1v1h-1zM20 27h1v1h-1zM21 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM30 27h1v1h-1zM31 27h1v1h-1zM0 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM11 28h1v1h-1zM14 28h1v1h-1zM18 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM30 28h1v1h-1zM0 29h1v1h-1zM2 29h1v1h-1zM3 29h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM11 29h1v1h-1zM12 29h1v1h-1zM13 29h1v1h-1zM14 29h1v1h-1zM15 29h1v1h-1zM17 29h1v1h-1zM18 29h1v1h-1zM20 29h1v1h-1zM22 29h1v1h-1zM23 29h1v1h-1zM27 29h1v1h-1zM30 29h1v1h-1zM32 29h1v1h-1zM0 30h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM11 30h1v1h-1zM14 30h1v1h-1zM15 30h1v1h-1zM16 30h1v1h-1zM18 30h1v1h-1zM20 30h1v1h-1zM21 30h1v1h-1zM24 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM29 30h1v1h-1zM30 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM11 31h1v1h-1zM12 31h1v1h-1zM14 31h1v1h-1zM15 31h1v1h-1zM17 31h1v1h-1zM18 31h1v1h-1zM20 31h1v1h-1zM22 31h1v1h-1zM23 31h1v1h-1zM24 31h1v1h-1zM26 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM32 31h1v1h-1zM0 32h1v1h-1zM1 32h1v1h-1zM2 32h1v1h-1zM3 32h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM8 32h1v1h-1zM9 32h1v1h-1zM11 32h1v1h-1zM17 32h1v1h-1zM18 32h1v1h-1zM19 32h1v1h-1zM20 32h1v1h-1zM21 32h1v1h-1zM23 32h1v1h-1zM28 32h1v1h-1zM30 32h1v1h-1z" fill="#0b0b0c"/></svg><span class="scan"></span></div>
+<div class="qrw"><svg viewBox="-2 -2 37 37" shape-rendering="crispEdges"><rect x="-2" y="-2" width="37" height="37" fill="#fff"/><path id="qrp" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM11 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM23 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM29 0h1v1h-1zM30 0h1v1h-1zM31 0h1v1h-1zM32 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM10 1h1v1h-1zM13 1h1v1h-1zM17 1h1v1h-1zM18 1h1v1h-1zM22 1h1v1h-1zM23 1h1v1h-1zM24 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM15 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM23 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM12 3h1v1h-1zM15 3h1v1h-1zM17 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM29 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM19 4h1v1h-1zM21 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM17 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM22 7h1v1h-1zM23 7h1v1h-1zM24 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM21 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM29 8h1v1h-1zM31 8h1v1h-1zM32 8h1v1h-1zM2 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM23 9h1v1h-1zM26 9h1v1h-1zM27 9h1v1h-1zM29 9h1v1h-1zM30 9h1v1h-1zM32 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM13 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM22 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM25 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM29 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM0 11h1v1h-1zM2 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM19 11h1v1h-1zM27 11h1v1h-1zM29 11h1v1h-1zM32 11h1v1h-1zM0 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM22 12h1v1h-1zM24 12h1v1h-1zM25 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM31 12h1v1h-1zM32 12h1v1h-1zM0 13h1v1h-1zM2 13h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM8 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM21 13h1v1h-1zM24 13h1v1h-1zM27 13h1v1h-1zM30 13h1v1h-1zM31 13h1v1h-1zM0 14h1v1h-1zM1 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM24 14h1v1h-1zM26 14h1v1h-1zM28 14h1v1h-1zM29 14h1v1h-1zM0 15h1v1h-1zM1 15h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM18 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM29 15h1v1h-1zM30 15h1v1h-1zM0 16h1v1h-1zM1 16h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM11 16h1v1h-1zM13 16h1v1h-1zM16 16h1v1h-1zM18 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM25 16h1v1h-1zM26 16h1v1h-1zM28 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM0 17h1v1h-1zM1 17h1v1h-1zM2 17h1v1h-1zM4 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM20 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM28 17h1v1h-1zM29 17h1v1h-1zM31 17h1v1h-1zM32 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM15 18h1v1h-1zM21 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM30 18h1v1h-1zM2 19h1v1h-1zM3 19h1v1h-1zM8 19h1v1h-1zM10 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM17 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM28 19h1v1h-1zM31 19h1v1h-1zM1 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM11 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM21 20h1v1h-1zM27 20h1v1h-1zM29 20h1v1h-1zM30 20h1v1h-1zM32 20h1v1h-1zM0 21h1v1h-1zM1 21h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM7 21h1v1h-1zM11 21h1v1h-1zM14 21h1v1h-1zM16 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM23 21h1v1h-1zM26 21h1v1h-1zM30 21h1v1h-1zM32 21h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM16 22h1v1h-1zM18 22h1v1h-1zM23 22h1v1h-1zM26 22h1v1h-1zM28 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM1 23h1v1h-1zM2 23h1v1h-1zM3 23h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM13 23h1v1h-1zM16 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM27 23h1v1h-1zM29 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM17 24h1v1h-1zM20 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM11 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM19 25h1v1h-1zM21 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM29 25h1v1h-1zM0 26h1v1h-1zM1 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM16 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM21 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM9 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM15 27h1v1h-1zM16 27h1v1h-1zM20 27h1v1h-1zM21 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM30 27h1v1h-1zM31 27h1v1h-1zM0 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM11 28h1v1h-1zM14 28h1v1h-1zM18 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM30 28h1v1h-1zM0 29h1v1h-1zM2 29h1v1h-1zM3 29h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM11 29h1v1h-1zM12 29h1v1h-1zM13 29h1v1h-1zM14 29h1v1h-1zM15 29h1v1h-1zM17 29h1v1h-1zM18 29h1v1h-1zM20 29h1v1h-1zM22 29h1v1h-1zM23 29h1v1h-1zM27 29h1v1h-1zM30 29h1v1h-1zM32 29h1v1h-1zM0 30h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM11 30h1v1h-1zM14 30h1v1h-1zM15 30h1v1h-1zM16 30h1v1h-1zM18 30h1v1h-1zM20 30h1v1h-1zM21 30h1v1h-1zM24 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM29 30h1v1h-1zM30 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM11 31h1v1h-1zM12 31h1v1h-1zM14 31h1v1h-1zM15 31h1v1h-1zM17 31h1v1h-1zM18 31h1v1h-1zM20 31h1v1h-1zM22 31h1v1h-1zM23 31h1v1h-1zM24 31h1v1h-1zM26 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM32 31h1v1h-1zM0 32h1v1h-1zM1 32h1v1h-1zM2 32h1v1h-1zM3 32h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM8 32h1v1h-1zM9 32h1v1h-1zM11 32h1v1h-1zM17 32h1v1h-1zM18 32h1v1h-1zM19 32h1v1h-1zM20 32h1v1h-1zM21 32h1v1h-1zM23 32h1v1h-1zM28 32h1v1h-1zM30 32h1v1h-1z" fill="#0b0b0c"/></svg><span class="scan"></span></div>
 <div class="f">ASSET AC-B3-07</div>
 </div>
 <svg class="wrench" viewBox="0 0 120 120" aria-hidden="true"><path d="M96 10a22 22 0 0 0-26 30L14 96a9 9 0 0 0 13 13l56-56a22 22 0 0 0 30-26l-14 14-12-3-3-12z" fill="#d4d4d8" stroke="#0b0b0c" stroke-width="3"/><circle cx="20" cy="102" r="3.5" fill="#0b0b0c"/></svg>
 </div>
 </div>
 </header>
-<p class="small mut" style="text-align:center;margin:-8px 0 0;padding:0 16px">ภาพแอปเป็นตัวอย่างประกอบ · QR นี้สแกนได้จริง จะเปิดหน้าเว็บนี้บน GitHub Pages</p>
+<p class="small mut" style="text-align:center;margin:-8px 0 0;padding:0 16px">ภาพแอปเป็นตัวอย่างประกอบ · QR นี้สแกนได้จริง จะเปิดหน้าเว็บนี้</p>
 
 <style>
 .tick{background:var(--r);overflow:hidden;white-space:nowrap;margin-top:28px;transform:rotate(-1.2deg);border-block:2px solid #000}
@@ -157,42 +160,129 @@ nav .scroll a:hover{color:#fff;box-shadow:inset 0 -2px var(--r)}
 <div class="tick" aria-hidden="true"><div id="tick"></div></div>
 
 <style>
-.flow{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:22px}
-.flow::before{content:"";position:absolute;top:22px;left:4%;right:4%;height:2px;background:linear-gradient(90deg,var(--r) 0 50%,var(--line) 50%);background-size:200% 100%;animation:run 4s linear infinite}
-@keyframes run{from{background-position:100% 0}to{background-position:0 0}}
-.st{position:relative;text-align:center}
-.st i{display:grid;place-items:center;width:46px;height:46px;margin:0 auto 10px;background:var(--p2);border:2px solid var(--r);font-style:normal;font:700 15px 'Chakra Petch',sans-serif;transform:rotate(45deg)}
-.st i span{transform:rotate(-45deg)}
-.st b{display:block;font-family:'Chakra Petch','IBM Plex Sans Thai',sans-serif}
-@media(max-width:860px){.flow{grid-template-columns:1fr 1fr}.flow::before{display:none}}
-@media(max-width:480px){.flow{grid-template-columns:1fr}.st{text-align:left;display:grid;grid-template-columns:56px 1fr;align-items:center}.st i{margin:0}}
+.qa{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:22px}
+.qa .box{display:flex;flex-direction:column;gap:6px}
+.qa .q{display:flex;gap:10px;align-items:center;font:700 20px 'Chakra Petch','IBM Plex Sans Thai',sans-serif}
+.qa .a{font:700 26px 'Chakra Petch','IBM Plex Sans Thai',sans-serif;color:var(--r2);line-height:1.2}
+.qa p{color:#d4d4d8}
+.not{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.not div{display:flex;gap:10px;align-items:flex-start;background:var(--p);padding:14px 16px;border:1px solid var(--line)}
+@media(max-width:860px){.qa{grid-template-columns:1fr}}
 </style>
-<section class="band" id="what"><div class="wrap rv">
-<h2>คืออะไร: เปลี่ยนงานซ่อมจากกระดาษและไลน์กลุ่ม เป็น<em>ข้อมูลที่ติดตามได้</em></h2>
-<p>CMMS (Computerized Maintenance Management System) คือซอฟต์แวร์จัดการงานซ่อมบำรุง เมื่อให้บริการแบบ SaaS ลูกค้าจ่ายค่าสมาชิกแล้วใช้งานผ่าน browser หรือ app ได้ทันที ผู้ให้บริการดูแล server, update และ backup ให้ทั้งหมด ลูกค้าหลายรายใช้ระบบเดียวกันแบบ multi-tenant โดยข้อมูลแยกกัน</p>
-<div class="flow">
-<div class="st"><i><span>1</span></i><div><b>แจ้งซ่อม</b><span class="small mut">สแกน QR ที่ตัวเครื่อง หรือแจ้งผ่าน LINE / เว็บ</span></div></div>
-<div class="st"><i><span>2</span></i><div><b>สร้าง work order</b><span class="small mut">จัดลำดับความสำคัญ หัวหน้ามอบงาน</span></div></div>
-<div class="st"><i><span>3</span></i><div><b>ช่างลงมือ</b><span class="small mut">รับงานบน app ถ่ายรูป เบิกอะไหล่</span></div></div>
-<div class="st"><i><span>4</span></i><div><b>ปิดงาน</b><span class="small mut">ผู้แจ้งยืนยัน เก็บประวัติลง asset</span></div></div>
-<div class="st"><i><span>5</span></i><div><b>วิเคราะห์</b><span class="small mut">Dashboard ค่าใช้จ่าย, downtime, MTTR, MTBF</span></div></div>
+<section class="band" id="what"><div class="wrap">
+<h2 class="rv">What we do: ทำ<em>โปรแกรมจัดการงานซ่อม</em> ไม่ได้ซ่อมเอง</h2>
+<p class="rv">เสี่ยซ่อมให้เป็นบริษัทซอฟต์แวร์ เราทำเว็บและแอปมือถือ ให้องค์กรเช่าใช้เป็นรายเดือน เพื่อจัดการทุกอย่างเกี่ยวกับการซ่อมและดูแลเครื่อง ตั้งแต่มีคนแจ้งว่าเครื่องเสีย จนซ่อมเสร็จและเก็บเป็นประวัติ</p>
+<div class="qa">
+<div class="box"><div class="q"><i data-lucide="smartphone" class="ic"></i>เราขายอะไร?</div><div class="a">โปรแกรม + แอป</div><p>องค์กรจ่ายค่าเช่าใช้รายเดือน แล้วได้ระบบแจ้งซ่อม ระบบส่งงานให้ช่าง ระบบเตือนรอบตรวจเช็ก คลังอะไหล่ และรายงานสรุป ทั้งหมดอยู่บนอินเทอร์เน็ต ไม่ต้องตั้งเครื่องเอง</p></div>
+<div class="box"><div class="q"><i data-lucide="hammer" class="ic"></i>เราซ่อมเองไหม?</div><div class="a yl">ไม่ซ่อมเอง</div><p>เราไม่รับซ่อมอุปกรณ์ และไม่ได้ส่งช่างไปให้ หน้าที่ของเราคือทำให้งานซ่อมของลูกค้าไม่หลุด รู้ว่าใครทำ ทำถึงไหน และใช้เงินไปเท่าไร</p></div>
+<div class="box"><div class="q"><i data-lucide="users" class="ic"></i>แล้วใครซ่อม?</div><div class="a">ช่างของลูกค้าเอง</div><p>ลูกค้ามีช่างประจำ (in-house) หรือผู้รับเหมาเจ้าประจำอยู่แล้ว เราทำให้คนเหล่านี้รับงาน ทำงาน และปิดงานได้เป็นระบบ</p></div>
 </div>
-<p class="small mut" style="margin-top:18px">ควบคู่กันคือรอบ PM: ระบบสร้าง work order ล่วงหน้าตามเวลา (เช่น ทุก 3 เดือน) หรือตามชั่วโมงการใช้งาน เพื่อซ่อมก่อนเสีย</p>
+<div class="not rv">
+<div><i data-lucide="shield-check" class="ic"></i><span>ข้อมูลของแต่ละบริษัทแยกกัน บริษัทอื่นที่ใช้ระบบเดียวกันมองไม่เห็น</span></div>
+<div><i data-lucide="calendar-check" class="ic"></i><span><b class="yl">แผนในอนาคต:</b> แพ็กเกจที่เรามีช่างของตัวเอง สำหรับลูกค้าที่ไม่มีช่าง ยังไม่อยู่ในเวอร์ชันนี้</span></div>
+</div>
+</div></section>
+
+<style>
+#how{background:var(--p)}
+.tl{position:relative;margin-top:26px;padding-left:34px;max-width:900px}
+.tl::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl .fill{position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:var(--r);transform-origin:top;transform:scaleY(1)}
+.stp{position:relative;padding:0 0 26px}
+.stp:last-child{padding-bottom:0}
+.stp::before{content:attr(data-n);position:absolute;left:-34px;top:0;width:26px;height:26px;margin-left:-1px;display:grid;place-items:center;background:var(--r);color:#fff;font:700 13px 'Chakra Petch',sans-serif;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.stp h3{display:flex;gap:10px;align-items:center;margin-bottom:4px}
+.stp p{margin:0;color:#d4d4d8}
+.who3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.who3 div{background:var(--bg);border:1px solid var(--line);padding:10px 12px;font-size:14.5px}
+.who3 b{display:block;color:var(--r2);font-family:'Chakra Petch','IBM Plex Sans Thai',sans-serif}
+.pmn{margin-top:26px;display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--r);padding:16px 18px;max-width:900px}
+@media(max-width:700px){.who3{grid-template-columns:1fr}}
+</style>
+<section class="band" id="how"><div class="wrap">
+<h2 class="rv">How it works: ซ่อม 1 ครั้ง<em>ทำงานยังไง</em></h2>
+<p class="rv">ยกตัวอย่าง แอร์ห้องประชุมไม่เย็น ตั้งแต่มีคนเห็นปัญหาจนซ่อมเสร็จ จะผ่าน 6 ขั้นนี้</p>
+<div class="tl" id="tl"><span class="fill" id="tlFill"></span>
+<div class="stp" data-n="1"><h3><i data-lucide="qr-code" class="ic"></i>สแกน QR แจ้งซ่อม</h3><p>พนักงานสแกน QR ที่ติดบนแอร์ด้วยกล้องมือถือ เลือกอาการ "ไม่เย็น" ถ่ายรูป แล้วกดส่ง <mark>ไม่ต้องลงแอป ไม่ต้องมีบัญชี</mark> ระบบรู้เองว่าเป็นแอร์เครื่องไหน อยู่ห้องไหน</p></div>
+<div class="stp" data-n="2"><h3><i data-lucide="clipboard-list" class="ic"></i><span>ระบบเปิด<span class="t" tabindex="0" data-k="wo">ใบงานซ่อม</span>ให้</span></h3><p>เรื่องที่แจ้งกลายเป็นใบงาน 1 ใบ มีเลขประจำงาน หัวหน้าช่างได้รับแจ้งเตือนทันทีทางมือถือหรือ LINE</p></div>
+<div class="stp" data-n="3"><h3><i data-lucide="users" class="ic"></i>หัวหน้าเลือกคนซ่อม</h3><p>หัวหน้าดูว่าใครว่าง แล้วส่งงานให้ 1 ใน 2 ทางนี้</p>
+<div class="who3"><div><b>ช่างประจำ (in-house)</b>ช่างที่เป็นพนักงานของลูกค้าเอง</div><div><b>ผู้รับเหมาเจ้าประจำ</b>เช่น บริษัทแอร์ที่จ้างดูแลอยู่แล้ว ได้รับงานผ่านลิงก์</div></div></div>
+<div class="stp" data-n="4"><h3><i data-lucide="wrench" class="ic"></i>ช่างไปซ่อม</h3><p>ช่างเห็นงานในแอปมือถือ เปิดดูประวัติว่าแอร์เครื่องนี้เคยซ่อมอะไรมาบ้าง ซ่อมเสร็จก็ถ่ายรูปก่อนและหลังซ่อม แล้วบันทึกอะไหล่ที่ใช้ ระบบตัดอะไหล่ออกจากคลังให้เอง</p></div>
+<div class="stp" data-n="5"><h3><i data-lucide="user-check" class="ic"></i>ผู้แจ้งยืนยัน ปิดงาน</h3><p>คนที่แจ้งได้ข้อความว่าซ่อมเสร็จแล้ว กดยืนยันว่าใช้ได้จริง ใบงานถูกปิด</p></div>
+<div class="stp" data-n="6"><h3><i data-lucide="chart-column" class="ic"></i>เก็บเป็นประวัติและรายงาน</h3><p>ทุกงานถูกเก็บไว้ เจ้าของดูได้ว่าเดือนนี้ซ่อมกี่ครั้ง จ่ายไปเท่าไร เครื่องไหนเสียบ่อยจนควรซื้อใหม่</p></div>
+</div>
+<div class="pmn rv"><i data-lucide="calendar-check" class="ic"></i><div><b>นอกจากรอให้เสียแล้วซ่อม ระบบยังเตือน<span class="t" tabindex="0" data-k="pm">ตรวจเช็กตามรอบ</span>ด้วย</b><br><span class="mut">เช่น ล้างแอร์ทุก 3 เดือน เปลี่ยนน้ำมันเครื่องจักรทุก 500 ชั่วโมงที่เปิดใช้ ระบบเปิดใบงานให้ล่วงหน้าเอง เครื่องจึงเสียน้อยลง</span></div></div>
 </div></section>
 
 <style>
 .redband{background:var(--r);color:#fff}
 .redband .box{background:#0b0b0c;border-color:#0b0b0c}
-.redband h3{color:var(--r2)}
-.ico{width:36px;height:36px;margin-bottom:10px}
+.redband h3{color:var(--r2);display:flex;gap:10px;align-items:center}
 </style>
-<section class="band redband" id="who"><div class="wrap rv">
-<h2>เพื่อใคร: แก้ปัญหาที่ทีมซ่อมบำรุงเจอทุกวัน</h2>
+<section class="band redband" id="pain"><div class="wrap">
+<h2 class="rv">Pain points: เรื่องที่ทีมซ่อมเจอทุกวัน</h2>
 <div class="grid">
-<div class="box"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#ff3b3f" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/><path d="M9 10h6"/></svg><h3>งานหลุด ตามไม่ได้</h3><p>แจ้งซ่อมผ่านโทรศัพท์หรือไลน์กลุ่ม ข้อความจมหาย ไม่รู้ว่าใครรับงาน เสร็จหรือยัง</p></div>
-<div class="box"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#ff3b3f" stroke-width="2"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/></svg><h3>เครื่องเสียกะทันหัน</h3><p>ไม่มีรอบ PM ที่ชัดเจน รอให้เสียแล้วค่อยซ่อม ไลน์ผลิตหยุดและค่าซ่อมแพงขึ้น</p></div>
-<div class="box"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#ff3b3f" stroke-width="2"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><h3>อะไหล่ขาด/ล้น</h3><p>ไม่รู้สต็อกจริง ต้องรออะไหล่ หรือซื้อซ้ำจนเงินจมในคลัง</p></div>
-<div class="box"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#ff3b3f" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><h3>ไม่มีข้อมูลตัดสินใจ</h3><p>ผู้บริหารไม่รู้ว่าเครื่องไหนกินงบที่สุด ควรซ่อมต่อหรือเปลี่ยนใหม่ และทำ audit (เช่น ISO) ได้ยาก</p></div>
+<div class="box"><h3><i data-lucide="message-circle-warning" class="ic"></i>งานหลุด ตามไม่ได้</h3><p>แจ้งซ่อมทางโทรศัพท์หรือไลน์กลุ่ม ข้อความจมหาย ไม่รู้ว่าใครรับงาน เสร็จหรือยัง</p></div>
+<div class="box"><h3><i data-lucide="triangle-alert" class="ic"></i>เครื่องเสียกะทันหัน</h3><p>ไม่มีใครเตือนให้ตรวจเช็กตามรอบ รอให้เสียแล้วค่อยซ่อม การผลิตหยุด และค่าซ่อมแพงขึ้น</p></div>
+<div class="box"><h3><i data-lucide="package" class="ic"></i>อะไหล่ขาดหรือล้น</h3><p>ไม่รู้ว่าในคลังเหลืออะไหล่เท่าไร ต้องรอของ หรือซื้อซ้ำจนเงินจมอยู่ในคลัง</p></div>
+<div class="box"><h3><i data-lucide="file-chart-column" class="ic"></i>ไม่มีข้อมูลไว้ตัดสินใจ</h3><p>เจ้าของไม่รู้ว่าเครื่องไหนกินเงินค่าซ่อมมากที่สุด ควรซ่อมต่อหรือซื้อใหม่ และเตรียมเอกสารตอนมีคนมาตรวจได้ยาก</p></div>
+</div>
+</div></section>
+
+<style>
+.ps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,262px),1fr));margin-top:22px}
+.pc{background:var(--p);border:1px solid var(--line);padding:20px;display:flex;flex-direction:column}
+.pc .top{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.pc .av2{width:46px;height:46px;flex:none;display:grid;place-items:center;background:var(--r);clip-path:polygon(0 0,75% 0,100% 25%,100% 100%,0 100%)}
+.pc .av2 svg{stroke:#fff}
+.pc h3{margin:0;font-size:18px}
+.pc .ex{font-size:13.5px;color:var(--mut)}
+.pc .quote{font-size:15px;color:#e4e4e7;border-left:3px solid var(--r);padding-left:10px;margin:4px 0 12px}
+.pc .lb{font:600 13px 'Chakra Petch','IBM Plex Sans Thai',sans-serif;color:var(--r2);margin-bottom:4px}
+.pc ul{margin:0 0 12px;padding-left:18px;font-size:15px;color:#d4d4d8}
+.pc .meta{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px;font-size:12.5px}
+.pc .meta span{background:var(--p2);border:1px solid var(--line);padding:3px 9px;white-space:nowrap}
+.pc .meta span.y{border-color:var(--y);color:var(--y)}
+.grp{font:700 15px 'Chakra Petch','IBM Plex Sans Thai',sans-serif;color:var(--mut);margin:30px 0 0;display:flex;gap:10px;align-items:center}
+.grp::after{content:"";flex:1;height:1px;background:var(--line)}
+</style>
+<section class="band" id="persona"><div class="wrap">
+<h2 class="rv">User personas: <em>6 กลุ่ม</em> และสิ่งที่แต่ละคนต้องการ</h2>
+<p class="rv">ใน 1 องค์กรมีคนหลายแบบที่เกี่ยวกับงานซ่อม แต่ละคนเห็นและทำได้ต่างกัน ป้ายสีเหลืองบอกว่าคนกลุ่มนั้นนับเป็น "ผู้ใช้" ในแพ็กเกจหรือไม่ (ดูความหมายในหัวข้อราคา)</p>
+<div class="grp">Customer side · ฝั่งองค์กรลูกค้า</div>
+<div class="ps">
+<div class="pc"><div class="top"><span class="av2"><i data-lucide="user"></i></span><div><h3>ผู้แจ้งซ่อม</h3><div class="ex">พนักงานออฟฟิศ ลูกบ้านคอนโด แขกโรงแรม</div></div></div>
+<div class="quote">"เห็นของเสีย อยากแจ้งให้จบในไม่กี่วินาที แล้วรู้ว่ามีคนรับเรื่องแล้ว"</div>
+<div class="lb">ต้องการ</div><ul><li>แจ้งได้ทันทีโดยไม่ต้องลงแอปหรือสมัครบัญชี</li><li>แนบรูปและเลือกอาการได้ง่าย</li><li>รู้สถานะว่ารับเรื่องแล้ว กำลังซ่อม หรือเสร็จแล้ว</li><li>กดยืนยันเมื่อซ่อมเสร็จจริง</li></ul>
+<div class="meta"><span>ใช้ผ่าน: สแกน QR</span><span>ไม่นับเป็นผู้ใช้ · ไม่จำกัดคน</span></div></div>
+
+<div class="pc"><div class="top"><span class="av2"><i data-lucide="hard-hat"></i></span><div><h3>ช่างของลูกค้า</h3><div class="ex">ช่างไฟ ช่างแอร์ ช่างเครื่องกลประจำโรงงาน</div></div></div>
+<div class="quote">"อยากรู้ว่าวันนี้มีงานอะไร ที่ไหน และเครื่องนี้เคยเป็นอะไรมาก่อน"</div>
+<div class="lb">ต้องการ</div><ul><li>เห็นรายการงานของตัวเองบนมือถือ เรียงตามความด่วน</li><li>สแกน QR แล้วเห็นประวัติและคู่มือของเครื่อง</li><li>ถ่ายรูป บันทึกอะไหล่ที่ใช้ ปิดงานได้ในแอป</li><li>ใช้ได้แม้สัญญาณเน็ตไม่ดี แล้วส่งข้อมูลทีหลัง</li></ul>
+<div class="meta"><span>ใช้ผ่าน: แอปมือถือ</span><span class="y">นับเป็นผู้ใช้</span></div></div>
+
+<div class="pc"><div class="top"><span class="av2"><i data-lucide="clipboard-list"></i></span><div><h3>หัวหน้าช่าง / แอดมิน</h3><div class="ex">หัวหน้าฝ่ายซ่อมบำรุง ผู้จัดการอาคาร</div></div></div>
+<div class="quote">"อยากเห็นงานทั้งหมดในที่เดียว และส่งงานให้คนที่ว่างได้เร็ว"</div>
+<div class="lb">ต้องการ</div><ul><li>เห็นงานทุกใบว่าอยู่ขั้นไหน งานไหนเลยกำหนด</li><li>ส่งงานให้ช่างในบริษัท หรือผู้รับเหมาเจ้าประจำ</li><li>ตั้งรอบตรวจเช็กเครื่องล่วงหน้า</li><li>เพิ่มคน เพิ่มเครื่อง ติด QR และคุมคลังอะไหล่</li></ul>
+<div class="meta"><span>ใช้ผ่าน: เว็บ + แอปมือถือ</span><span class="y">นับเป็นผู้ใช้</span></div></div>
+
+<div class="pc"><div class="top"><span class="av2"><i data-lucide="briefcase"></i></span><div><h3>ผู้บริหาร / เจ้าของ</h3><div class="ex">เจ้าของโรงงาน ผู้จัดการโรงแรม คณะกรรมการนิติบุคคล</div></div></div>
+<div class="quote">"เงินค่าซ่อมหมดไปกับอะไร เครื่องไหนควรซื้อใหม่"</div>
+<div class="lb">ต้องการ</div><ul><li>หน้าสรุปตัวเลขที่อ่านเข้าใจใน 1 นาที</li><li>รู้ค่าใช้จ่ายแยกตามเครื่อง แผนก หรือสาขา</li><li>รู้ว่าเครื่องหยุดทำงานไปนานเท่าไร</li><li>รายงานพร้อมส่งให้ผู้ตรวจ หรือนำเข้าที่ประชุม</li></ul>
+<div class="meta"><span>ใช้ผ่าน: เว็บ</span><span class="y">นับเป็นผู้ใช้</span></div></div>
+</div>
+
+<div class="grp">Partners &amp; us · คนนอกและทีมเรา</div>
+<div class="ps">
+<div class="pc"><div class="top"><span class="av2"><i data-lucide="truck"></i></span><div><h3>ผู้รับเหมาของลูกค้า</h3><div class="ex">บริษัทแอร์ บริษัทลิฟต์ ที่ลูกค้าทำสัญญาดูแลไว้</div></div></div>
+<div class="quote">"รับงานจากลูกค้าให้ชัด ไม่ต้องโทรถามซ้ำ"</div>
+<div class="lb">ต้องการ</div><ul><li>ได้รับงานพร้อมรายละเอียด รูป และตำแหน่งเครื่อง</li><li>อัปเดตสถานะและส่งรายงานปิดงานผ่านลิงก์</li><li>เห็นประวัติเฉพาะเครื่องที่ตัวเองดูแล</li></ul>
+<div class="meta"><span>ใช้ผ่าน: ลิงก์งาน (ไม่ต้องสมัคร)</span><span>ไม่นับเป็นผู้ใช้</span><span>แพ็กเกจ Pro ขึ้นไป</span></div></div>
+
+<div class="pc"><div class="top"><span class="av2"><i data-lucide="headset"></i></span><div><h3>ทีมงานเสี่ยซ่อมให้</h3><div class="ex">ฝ่ายช่วยเหลือลูกค้า ทีมดูแลระบบ</div></div></div>
+<div class="quote">"ให้ลูกค้าเริ่มใช้ได้เร็ว และใช้ต่อไปนานๆ"</div>
+<div class="lb">ต้องการ</div><ul><li>ช่วยลูกค้าใส่ข้อมูลเครื่องและติด QR ตอนเริ่มใช้</li><li>ตอบคำถามและแก้ปัญหาผ่านแชตหรือ LINE</li><li>เก็บความเห็นลูกค้าไปปรับปรุงระบบ</li><li>ดูแลให้ระบบใช้งานได้ตลอด และข้อมูลลูกค้าปลอดภัย</li></ul>
+<div class="meta"><span>ใช้ผ่าน: ระบบหลังบ้าน</span><span>พนักงานบริษัทเรา</span></div></div>
 </div>
 </div></section>
 
@@ -202,161 +292,313 @@ th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);vertical-
 th{font:600 14px 'Chakra Petch','IBM Plex Sans Thai',sans-serif;color:var(--mut)}
 tbody tr:hover{background:var(--p)}
 td.n,th.n{text-align:right;white-space:nowrap}
-.lvl{font:600 12.5px 'Chakra Petch',sans-serif;padding:2px 10px;white-space:nowrap;border:1px solid var(--r);color:var(--r2)}
+.lvl{font:600 12.5px 'Chakra Petch','IBM Plex Sans Thai',sans-serif;padding:2px 10px;white-space:nowrap;border:1px solid var(--r);color:var(--r2)}
 .lvl.f{background:var(--r);color:#fff}
 </style>
-<section class="band" id="target"><div class="wrap rv">
-<h2>กลุ่มเป้าหมาย: เริ่มที่ <em>SME</em> ที่ยังใช้ Excel และกระดาษ</h2>
-<p>ระบบ CMMS ระดับ enterprise (เช่น SAP PM, IBM Maximo) แพงและซับซ้อนเกินไปสำหรับองค์กรขนาดกลาง-เล็ก ช่องว่างนี้คือโอกาส: ระบบภาษาไทย จ่ายรายเดือน เชื่อม LINE ได้ และเริ่มใช้ได้ในไม่กี่วัน</p>
+<section class="band" id="target" style="background:var(--p)"><div class="wrap">
+<h2 class="rv">Target customers: เริ่มที่<em>ธุรกิจขนาดกลางและเล็ก</em></h2>
+<p class="rv">โปรแกรมแบบนี้ของบริษัทใหญ่มีอยู่แล้ว แต่ราคาแพงและใช้ยาก ธุรกิจขนาดกลางและเล็กส่วนมากจึงยังใช้กระดาษกับ Excel เราจึงทำให้เป็นภาษาไทย ราคารายเดือน ใช้กับ LINE ได้ และเริ่มใช้ได้ในไม่กี่วัน</p>
 <table class="stack">
-<thead><tr><th>กลุ่มลูกค้า</th><th>สิ่งที่ต้องดูแล</th><th>สิ่งที่อยากได้มากที่สุด</th><th>ลำดับ</th></tr></thead>
+<thead><tr><th>ลูกค้า</th><th>ของที่ต้องดูแล</th><th>สิ่งที่อยากได้มากที่สุด</th><th>เริ่มขายเมื่อไร</th></tr></thead>
 <tbody>
-<tr><td><b>โรงงาน SME</b></td><td>เครื่องจักร สายพาน ระบบไฟ</td><td>ลด downtime, รอบ PM, คุมอะไหล่</td><td><span class="lvl f">กลุ่มแรก</span></td></tr>
-<tr><td><b>อาคาร / คอนโด / นิติบุคคล</b></td><td>ลิฟต์ แอร์ ปั๊มน้ำ ระบบดับเพลิง</td><td>แจ้งซ่อมจากลูกบ้านผ่าน QR/LINE</td><td><span class="lvl f">กลุ่มแรก</span></td></tr>
-<tr><td><b>โรงแรม / รีสอร์ท</b></td><td>ห้องพัก แอร์ สระว่ายน้ำ</td><td>ซ่อมเร็วก่อนแขกเข้า, ประวัติรายห้อง</td><td><span class="lvl">ขยายต่อ</span></td></tr>
-<tr><td><b>โรงพยาบาล / คลินิก</b></td><td>เครื่องมือแพทย์</td><td>รอบสอบเทียบ (calibration), เอกสาร audit</td><td><span class="lvl">ขยายต่อ</span></td></tr>
-<tr><td><b>มหาวิทยาลัย / หน่วยงาน</b></td><td>อาคารเรียน ห้องแล็บ</td><td>รวมงานแจ้งซ่อมหลายอาคาร</td><td><span class="lvl">ขยายต่อ</span></td></tr>
-<tr><td><b>ร้านค้าแบบเครือข่าย</b></td><td>อุปกรณ์หลายสาขา</td><td>ดูภาพรวมทุกสาขา, จัดการผู้รับเหมา</td><td><span class="lvl">ขยายต่อ</span></td></tr>
+<tr><td><b>โรงงานขนาดกลางและเล็ก</b></td><td>เครื่องจักร สายพาน ระบบไฟ</td><td>เครื่องหยุดน้อยลง เตือนรอบตรวจเช็ก คุมอะไหล่</td><td><span class="lvl f">Phase 1</span></td></tr>
+<tr><td><b>อาคาร คอนโด นิติบุคคล</b></td><td>ลิฟต์ แอร์ ปั๊มน้ำ ระบบดับเพลิง</td><td>ลูกบ้านแจ้งซ่อมผ่าน QR หรือ LINE ได้เอง</td><td><span class="lvl f">Phase 1</span></td></tr>
+<tr><td><b>โรงแรม รีสอร์ท</b></td><td>ห้องพัก แอร์ สระว่ายน้ำ</td><td>ซ่อมให้ทันก่อนแขกเข้า ดูประวัติรายห้อง</td><td><span class="lvl">Phase 2</span></td></tr>
+<tr><td><b>โรงพยาบาล คลินิก</b></td><td>เครื่องมือแพทย์</td><td>เตือนรอบสอบเทียบเครื่อง เอกสารพร้อมให้ตรวจ</td><td><span class="lvl">Phase 2</span></td></tr>
+<tr><td><b>มหาวิทยาลัย หน่วยงาน</b></td><td>อาคารเรียน ห้องแล็บ</td><td>รวมงานแจ้งซ่อมหลายอาคารไว้ที่เดียว</td><td><span class="lvl">Phase 2</span></td></tr>
+<tr><td><b>ร้านค้าที่มีหลายสาขา</b></td><td>อุปกรณ์ในทุกสาขา</td><td>เห็นภาพรวมทุกสาขา จัดการผู้รับเหมา</td><td><span class="lvl">Phase 2</span></td></tr>
 </tbody></table>
-<p class="small mut" style="margin-top:12px">ผู้ใช้ในองค์กรเดียวมี 4 บทบาท: ผู้แจ้งซ่อม (พนักงาน/ลูกบ้าน), ช่าง, หัวหน้าซ่อมบำรุง และผู้บริหาร ส่วนคนตัดสินใจซื้อมักเป็นหัวหน้าฝ่ายซ่อมบำรุงหรือผู้จัดการโรงงาน/อาคาร</p>
 </div></section>
 
 <style>
 .mods{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
-.mod{background:var(--p);border:1px solid var(--line);padding:18px;transition:border-color .25s,transform .25s;position:relative}
-.mod:hover{border-color:var(--r);transform:translateY(-3px)}
-.mod::after{content:"";position:absolute;top:0;left:0;width:0;height:3px;background:var(--r);transition:width .4s}
-.mod:hover::after{width:100%}
-.mod h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:8px}
-.mod ul{margin:0;padding-left:18px;font-size:15px;color:var(--mut)}
+.mod{background:var(--p);border:1px solid var(--line);padding:18px;transition:border-color .25s;position:relative}
+.mod:hover{border-color:var(--r)}
+.mod h3{display:flex;gap:10px;align-items:center;margin-bottom:6px;font-size:17.5px}
+.mod h3 .lv{margin-left:auto}
+.mod h3 small{display:block;font:400 13px 'IBM Plex Sans Thai',sans-serif;color:var(--y)}
+.mod p{margin:0;font-size:15px;color:var(--mut)}
 .lg{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px;font-size:14px;align-items:center}
 .lv{font:600 12.5px 'Chakra Petch',sans-serif;padding:2px 10px;white-space:nowrap}
 .lv.core{background:var(--r);color:#fff}.lv.pro{background:#fff;color:#0b0b0c}.lv.add{border:1px solid var(--mut);color:var(--mut)}
 </style>
-<section class="band" id="modules" style="background:var(--p)"><div class="wrap rv">
-<h2>Modules: เครื่องมือ <em>11 ชิ้น</em> ในกล่องเดียว</h2>
-<div class="lg"><span class="lv core">Core</span> ทุกแพ็กเกจ <span class="lv pro">Pro</span> แพ็กเกจกลางขึ้นไป <span class="lv add">Add-on</span> ซื้อเพิ่ม</div>
+<section class="band" id="features"><div class="wrap">
+<h2 class="rv">Features: <em>11 modules</em> ในระบบเดียว</h2>
+<div class="lg rv"><span class="lv core">Core</span> มีทุกแพ็กเกจ <span class="lv pro">Pro</span> แพ็กเกจ Pro ขึ้นไป <span class="lv add">Add-on</span> ซื้อเพิ่ม</div>
 <div class="mods" id="mods"></div>
+</div></section>
+
+<style>
+#screens{background:var(--p)}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin:18px 0 0}
+.tabs button{background:transparent;color:var(--mut);box-shadow:inset 0 0 0 1px var(--line);font-size:14px;min-height:40px;padding:0 14px}
+.tabs button[aria-selected=true]{background:var(--r);color:#fff;box-shadow:none}
+.win{margin-top:10px;background:#0f0f11;border:1px solid #33333a;border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
+.wbar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#18181b;border-bottom:1px solid #27272a}
+.wbar i{width:11px;height:11px;border-radius:50%;background:#3f3f46}.wbar i:first-child{background:var(--r)}
+.url{margin-left:10px;flex:1;max-width:420px;background:#0b0b0c;border-radius:6px;padding:4px 10px;font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app{display:grid;grid-template-columns:190px minmax(0,1fr);min-height:440px;font-size:14px}
+.app[hidden]{display:none}
+.side{background:#141416;border-right:1px solid #27272a;padding:14px 10px}
+.side .lg2{font:700 15px 'Chakra Petch','IBM Plex Sans Thai',sans-serif;padding:4px 8px 14px;display:flex;gap:8px;align-items:center}
+.side .lg2 b{width:20px;height:20px;background:var(--r);display:inline-block}
+.side a{display:block;color:var(--mut);text-decoration:none;padding:8px 10px;border-radius:6px;font-size:13.5px}
+.side a.on{background:#27272a;color:#fff;box-shadow:inset 3px 0 var(--r)}
+.main{padding:18px;min-width:0}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.mh h3{margin:0;font-size:18px}
+.fake{font:600 13px 'Chakra Petch','IBM Plex Sans Thai',sans-serif;background:var(--r);color:#fff;padding:7px 12px;white-space:nowrap}
+.fake.g{background:#27272a}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tile{background:#18181b;border:1px solid #27272a;border-radius:8px;padding:10px 12px}
+.tile span{font-size:12px;color:var(--mut)}.tile b{display:block;font:700 24px 'Chakra Petch',sans-serif}
+.tile em{font-style:normal;font-size:12px;color:#4ade80}.tile em.bad{color:var(--r2)}
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:10px;margin-top:10px}
+.pan{background:#18181b;border:1px solid #27272a;border-radius:8px;padding:12px}
+.pan h4{margin:0 0 10px;font:600 13.5px 'Chakra Petch','IBM Plex Sans Thai',sans-serif}
+.bars{display:flex;align-items:flex-end;gap:8px;height:130px}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;font-size:11px;color:var(--mut)}
+.bars s{display:block;width:100%;background:#3f3f46;border-radius:3px 3px 0 0}.bars div:last-child s{background:var(--r)}
+.mini{width:100%;font-size:13px}.mini td{padding:6px 4px;border-color:#27272a}.mini td:last-child{text-align:right;white-space:nowrap}
+.kb{display:grid;grid-template-columns:repeat(4,minmax(200px,1fr));gap:10px}
+.col{background:#141416;border-radius:8px;padding:10px}
+.col h4{margin:0 0 8px;font:600 13px 'Chakra Petch','IBM Plex Sans Thai',sans-serif;display:flex;justify-content:space-between;color:var(--mut)}
+.card{background:#1f1f23;border:1px solid #2e2e33;border-radius:8px;padding:10px;margin-bottom:8px}
+.card .id{font-size:11.5px;color:var(--mut)}
+.card b{display:block;margin:3px 0 7px;font-size:13.5px;line-height:1.35}
+.card .ft{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--mut)}
+.pr{font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid #52525b}.pr.h{border-color:var(--r);color:var(--r2)}
+.av{width:22px;height:22px;border-radius:50%;background:#3f3f46;display:inline-grid;place-items:center;font-size:10.5px;color:#fff}
+.req{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:22px;align-items:start}
+.ph2{background:#141416;border:1px solid #27272a;border-radius:24px;padding:16px;max-width:340px}
+.ph2 .as{background:#1f1f23;border:1px solid var(--r);padding:10px;border-radius:6px;font-size:13px;margin-bottom:12px}
+.ph2 .lb{font-size:12.5px;color:var(--mut);margin:10px 0 6px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips span{font-size:12.5px;padding:5px 10px;border-radius:999px;border:1px solid #3f3f46}.chips span.on{background:var(--r);border-color:var(--r)}
+.up{border:1.5px dashed #3f3f46;border-radius:8px;padding:16px;text-align:center;font-size:12.5px;color:var(--mut)}
+.ph2 .fake{display:block;text-align:center;margin-top:14px;padding:11px}
+.why li{margin-bottom:8px;color:#d4d4d8}
+.asg{display:grid;grid-template-columns:1fr 1.2fr;gap:10px}
+.aqr{display:flex;gap:12px;align-items:center;margin-top:12px;font-size:12.5px;color:var(--mut)}.aqr svg{width:76px;height:76px;flex:none}
+.hist{list-style:none;margin:0;padding:0}.hist li{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid #27272a;font-size:13px}.hist b{min-width:92px;font-weight:600;color:var(--mut)}.hist .pr{margin-left:auto}
+@media(max-width:760px){.app{grid-template-columns:1fr}.side{display:none}.tiles{grid-template-columns:1fr 1fr}.two,.req,.asg{grid-template-columns:1fr}}
+</style>
+<section class="band" id="screens"><div class="wrap">
+<h2 class="rv">Product mockup: <em>4 หน้าจอหลัก</em></h2>
+<p class="mut rv">หน้าจอจำลอง ข้อมูลในภาพเป็นตัวอย่างสมมติ ปุ่มกดไม่ได้</p>
+<div class="tabs" role="tablist" aria-label="หน้าจอระบบ">
+<button type="button" role="tab" id="t-dash" aria-controls="p-dash" aria-selected="true">Dashboard</button>
+<button type="button" role="tab" id="t-wo" aria-controls="p-wo" aria-selected="false">Work Orders</button>
+<button type="button" role="tab" id="t-req" aria-controls="p-req" aria-selected="false">QR Request</button>
+<button type="button" role="tab" id="t-as" aria-controls="p-as" aria-selected="false">Asset Detail</button>
+</div>
+<div class="win">
+<div class="wbar"><i></i><i></i><i></i><span class="url" id="url">app.siasormhai.co/dashboard</span></div>
+
+<div class="app" role="tabpanel" id="p-dash" aria-labelledby="t-dash">
+<nav class="side" aria-label="เมนูตัวอย่าง"><div class="lg2"><b></b>เสี่ยซ่อมให้</div><a class="on">Dashboard</a><a>Work Orders</a><a>Assets</a><a>PM Schedule</a><a>Spare Parts</a><a>Contractors</a><a>Reports</a></nav>
+<div class="main">
+<div class="mh"><h3>Overview · โรงงานบางปู</h3><span class="fake g">Dec 2026 ▾</span></div>
+<div class="tiles">
+<div class="tile"><span>Open work orders</span><b>24</b><em>−6 vs last week</em></div>
+<div class="tile"><span>Overdue</span><b>3</b><em class="bad">+1</em></div>
+<div class="tile"><span>MTTR</span><b>1.6 h</b><em>−0.4 h</em></div>
+<div class="tile"><span>PM on time</span><b>96%</b><em>+3%</em></div>
+</div>
+<div class="two">
+<div class="pan"><h4>Work orders closed / week</h4><div class="bars" id="bars"></div></div>
+<div class="pan"><h4>Most frequent breakdowns (30 days)</h4><table class="mini"><tbody>
+<tr><td>Conveyor L2</td><td>7</td></tr>
+<tr><td>Air compressor CP-03</td><td>5</td></tr>
+<tr><td>AC Meeting room 302</td><td>4</td></tr>
+<tr><td>Film sealer PK-1</td><td>3</td></tr>
+</tbody></table></div>
+</div>
+</div></div>
+
+<div class="app" role="tabpanel" id="p-wo" aria-labelledby="t-wo" hidden>
+<nav class="side" aria-label="เมนูตัวอย่าง"><div class="lg2"><b></b>เสี่ยซ่อมให้</div><a>Dashboard</a><a class="on">Work Orders</a><a>Assets</a><a>PM Schedule</a><a>Spare Parts</a><a>Contractors</a><a>Reports</a></nav>
+<div class="main">
+<div class="mh"><h3>Work Orders</h3><span class="fake">+ New work order</span></div>
+<div class="scroll"><div class="kb" id="kb"></div></div>
+</div></div>
+
+<div class="app" role="tabpanel" id="p-req" aria-labelledby="t-req" hidden>
+<nav class="side" aria-label="เมนูตัวอย่าง"><div class="lg2"><b></b>เสี่ยซ่อมให้</div><a>Dashboard</a><a>Work Orders</a><a class="on">Request</a><a>Assets</a><a>PM Schedule</a></nav>
+<div class="main"><div class="req">
+<div class="ph2">
+<div class="small mut" style="margin-bottom:8px">Asset detected from QR</div>
+<div class="as"><b>AC-B3-07</b> · แอร์ห้องประชุม 302<br><span class="mut">Building B, Floor 3 · Last service 12 Nov</span></div>
+<div class="lb">Problem</div>
+<div class="chips"><span class="on">Not cooling</span><span>Leaking</span><span>Noisy</span><span>Won't start</span><span>Other</span></div>
+<div class="lb">Priority</div>
+<div class="chips"><span>Normal</span><span class="on">Urgent</span><span>Emergency</span></div>
+<div class="lb">Photo</div>
+<div class="up">Tap to take / attach a photo</div>
+<span class="fake">Submit request</span>
+</div>
+<div><h3>คนแจ้งไม่ต้องลงแอป ไม่ต้องมีบัญชี</h3><ul class="why">
+<li>สแกน QR ที่ติดบนเครื่อง ฟอร์มเปิดในมือถือได้ทันที</li>
+<li>ระบบใส่รหัสเครื่องและตำแหน่งให้เอง จึงไม่แจ้งผิดเครื่อง</li>
+<li>เลือกอาการ แนบรูป กดส่ง ใช้เวลาไม่ถึง 30 วินาที</li>
+<li>ได้ลิงก์ติดตามสถานะ หรือข้อความทาง LINE เมื่อซ่อมเสร็จ</li>
+<li>เรื่องที่แจ้งกลายเป็นใบงานซ่อมทันที หัวหน้าเห็นบนกระดานงาน</li>
+</ul></div>
+</div></div></div>
+
+<div class="app" role="tabpanel" id="p-as" aria-labelledby="t-as" hidden>
+<nav class="side" aria-label="เมนูตัวอย่าง"><div class="lg2"><b></b>เสี่ยซ่อมให้</div><a>Dashboard</a><a>Work Orders</a><a class="on">Assets</a><a>PM Schedule</a><a>Spare Parts</a><a>Contractors</a><a>Reports</a></nav>
+<div class="main">
+<div class="mh"><h3>AC-B3-07 · Meeting room AC 302</h3><span class="fake">Under repair</span></div>
+<div class="asg">
+<div class="pan"><h4>Asset info</h4><table class="mini"><tbody>
+<tr><td>Type</td><td>Split AC 24,000 BTU</td></tr>
+<tr><td>Location</td><td>Bldg B · 3F · Room 302</td></tr>
+<tr><td>Installed</td><td>Mar 2022</td></tr>
+<tr><td>Warranty</td><td>until Mar 2027</td></tr>
+<tr><td>Contractor</td><td>CoolTech (MA)</td></tr>
+<tr><td>Next PM</td><td class="yl">12 Feb 2027</td></tr>
+</tbody></table>
+<div class="aqr"><svg viewBox="-2 -2 37 37" shape-rendering="crispEdges" aria-hidden="true"><rect x="-2" y="-2" width="37" height="37" fill="#fff"/><use href="#qrp"/></svg><span>QR tag ของเครื่องนี้<br>พิมพ์แล้วติดที่ตัวเครื่อง</span></div></div>
+<div class="pan"><h4>Maintenance history</h4><ul class="hist">
+<li><b>8 Dec 2026</b>WO-1024 Not cooling<span class="pr h">In progress</span></li>
+<li><b>12 Nov 2026</b>PM · Filter cleaning<span class="pr">Done</span></li>
+<li><b>14 Aug 2026</b>Refrigerant refill · CoolTech<span class="pr">Done</span></li>
+<li><b>12 May 2026</b>PM · Filter cleaning<span class="pr">Done</span></li>
+</ul>
+<div class="tiles" style="grid-template-columns:1fr 1fr;margin-top:10px"><div class="tile"><span>Repair cost 2026</span><b>8,400 ฿</b></div><div class="tile"><span>Downtime 2026</span><b>6 h</b></div></div></div>
+</div>
+</div></div>
+</div>
 </div></section>
 
 <style>
 .canvas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .cv{background:var(--p);border:1px solid var(--line);padding:14px}
-.cv h3{font-size:15px;margin-bottom:6px;color:var(--r2)}.cv ul{margin:0;padding-left:17px;font-size:14px;line-height:1.5;color:#d4d4d8}
+.cv h3{font-size:15px;margin-bottom:2px;color:var(--y)}.cv h3 small{display:block;font:400 12px 'IBM Plex Sans Thai',sans-serif;color:var(--mut)}
+.cv ul{margin:8px 0 0;padding-left:17px;font-size:14px;line-height:1.55;color:#d4d4d8}
 .c-kp{grid-column:1;grid-row:1/3}.c-ka{grid-column:2;grid-row:1}.c-kr{grid-column:2;grid-row:2}
-.c-vp{grid-column:3;grid-row:1/3;background:var(--r);border-color:var(--r)}.c-vp h3{color:#fff}.c-vp ul{color:#fff}
+.c-vp{grid-column:3;grid-row:1/3;background:var(--r);border-color:var(--r)}.c-vp h3,.c-vp h3 small,.c-vp ul{color:#fff}
 .c-cr{grid-column:4;grid-row:1}.c-ch{grid-column:4;grid-row:2}
 .c-cs{grid-column:5;grid-row:1/3}.c-co{grid-column:1/3;grid-row:3}.c-rs{grid-column:3/6;grid-row:3}
 @media(max-width:860px){.canvas{grid-template-columns:1fr 1fr}.canvas .cv{grid-column:auto;grid-row:auto}.c-vp{grid-column:1/-1!important}}
 @media(max-width:480px){.canvas{grid-template-columns:1fr}}
-</style>
-<section class="band" id="bm"><div class="wrap rv">
-<h2>Business Model Canvas</h2>
-<p class="mut">ภาพรวมธุรกิจใน 9 ช่อง ช่องสีแดงตรงกลางคือคุณค่าหลักที่ขายให้ลูกค้า</p>
-<div class="canvas">
-<div class="cv c-kp"><h3>Key Partners</h3><ul><li>Cloud provider (AWS / GCP)</li><li>LINE OA / Messaging API</li><li>ตัวแทนขายอุปกรณ์อุตสาหกรรม</li><li>ผู้ขายเซนเซอร์ IoT</li><li>บริษัทบริหารอาคาร</li></ul></div>
-<div class="cv c-ka"><h3>Key Activities</h3><ul><li>พัฒนาและดูแลระบบ</li><li>Onboarding และ training ลูกค้า</li><li>ขายและการตลาด B2B</li></ul></div>
-<div class="cv c-kr"><h3>Key Resources</h3><ul><li>ทีม dev + customer success</li><li>Platform แบบ multi-tenant</li><li>ข้อมูลการซ่อมของลูกค้า</li></ul></div>
-<div class="cv c-vp"><h3>Value Proposition</h3><ul><li>งานซ่อมไม่หลุด ติดตามได้ทุกขั้น</li><li>ลด downtime ด้วยรอบ PM อัตโนมัติ</li><li>ภาษาไทย ใช้ง่าย แจ้งผ่าน QR/LINE</li><li>จ่ายรายเดือน ไม่ต้องลงทุน server</li><li>รายงานพร้อมใช้ประกอบ audit</li></ul></div>
-<div class="cv c-cr"><h3>Customer Relationships</h3><ul><li>Free trial 14–30 วัน</li><li>Self-service + ทีมช่วย onboard</li><li>Support ผ่าน LINE / แชท</li></ul></div>
-<div class="cv c-ch"><h3>Channels</h3><ul><li>เว็บไซต์ + SEO + Facebook/LinkedIn</li><li>งานแสดงสินค้าอุตสาหกรรม</li><li>Partner / reseller</li><li>Direct sales สำหรับ enterprise</li></ul></div>
-<div class="cv c-cs"><h3>Customer Segments</h3><ul><li>โรงงาน SME</li><li>อาคาร / คอนโด</li><li>โรงแรม</li><li>โรงพยาบาล / คลินิก</li><li>สถานศึกษา / หน่วยงาน</li></ul></div>
-<div class="cv c-co"><h3>Cost Structure</h3><ul><li>เงินเดือนทีม (ส่วนใหญ่ของต้นทุน)</li><li>Cloud, domain, เครื่องมือ dev</li><li>การตลาดและงานขาย</li><li>Support และค่าใช้จ่ายสำนักงาน</li></ul></div>
-<div class="cv c-rs"><h3>Revenue Streams</h3><ul><li>ค่าสมาชิกรายเดือน/รายปีตามแพ็กเกจ (รายได้หลัก, recurring)</li><li>ค่า setup / ย้ายข้อมูล / training ครั้งแรก</li><li>Add-on: IoT, predictive maintenance, API, white-label</li><li>งาน customize สำหรับลูกค้า enterprise</li></ul></div>
-</div>
-</div></section>
-
-<style>
 .plans{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
 .plan{background:var(--p);border:1px solid var(--line);padding:22px;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%)}
 .plan.hl{background:linear-gradient(160deg,#2a0507,var(--p) 60%);border-color:var(--r);box-shadow:inset 0 3px var(--r)}
 .price{font:700 clamp(30px,3vw,38px) 'Chakra Petch',sans-serif;line-height:1.1;white-space:nowrap}
 .price small{font:400 15px 'IBM Plex Sans Thai',sans-serif;color:var(--mut)}
-.plan ul{padding-left:18px;margin:12px 0 0;font-size:15px;color:#d4d4d8}
+.plan .lim{display:flex;gap:8px;margin:12px 0 4px;flex-wrap:wrap}
+.plan .lim span{display:inline-flex;gap:6px;align-items:center;background:var(--bg);border:1px solid var(--y);color:var(--y);padding:4px 10px;font-size:14px;white-space:nowrap}
+.plan .lim svg{width:16px;height:16px}
+.plan ul{padding-left:18px;margin:10px 0 0;font-size:15px;color:#d4d4d8}
+.defs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin-top:22px}
+.def{background:var(--bg);border:1px solid var(--r);padding:18px 20px}
+.def h3{display:flex;gap:10px;align-items:center;color:var(--r2)}
+.def ul{margin:6px 0 0;padding-left:18px;color:#d4d4d8}
 .note{font-size:13.5px;color:var(--mut);border-left:3px solid var(--r);padding-left:10px;margin:16px 0 0}
 </style>
-<section class="band" id="revenue" style="background:var(--p)"><div class="wrap rv">
-<h2>รายได้: ค่าสมาชิกรายเดือนเป็นหลัก เสริมด้วย <em>setup และ add-on</em></h2>
-<p>จุดแข็งของ SaaS คือรายได้ประจำ (recurring revenue): ลูกค้า 1 รายจ่ายต่อเนื่องทุกเดือน ยิ่งลูกค้าสะสมมาก รายได้ยิ่งโตแบบทบ ขณะที่ต้นทุนเพิ่มช้ากว่ามาก</p>
+<section class="band" id="price"><div class="wrap">
+<h2 class="rv">Pricing: จ่าย<em>ค่าเช่าใช้รายเดือน</em> ตามขนาดองค์กร</h2>
+<p class="rv">องค์กรจ่ายค่าเช่าใช้ทุกเดือน ไม่ต้องซื้อโปรแกรมขาด แพ็กเกจต่างกันที่จำนวนผู้ใช้ จำนวนเครื่อง และความสามารถที่ได้</p>
 <div class="plans">
-<div class="plan"><h3>Starter</h3><div class="price">1,490 ฿<small> /เดือน</small></div><div class="small mut">อาคาร/โรงงานเล็ก</div><ul><li>5 ผู้ใช้, 100 assets</li><li>Work order, แจ้งซ่อม QR</li><li>PM พื้นฐาน, mobile app</li></ul></div>
-<div class="plan hl"><h3>Pro <span class="pill">ขายได้มากสุด</span></h3><div class="price">3,990 ฿<small> /เดือน</small></div><div class="small mut">โรงงาน SME, โรงแรม</div><ul><li>20 ผู้ใช้, 1,000 assets</li><li>อะไหล่/คลัง, ผู้รับเหมา</li><li>Dashboard KPI, แจ้งเตือน LINE</li></ul></div>
-<div class="plan"><h3>Enterprise</h3><div class="price">12,000+ ฿<small> /เดือน</small></div><div class="small mut">หลายสาขา / หลายโรงงาน</div><ul><li>ไม่จำกัดผู้ใช้</li><li>API, SSO, หลาย site</li><li>SLA และทีมดูแลเฉพาะ</li></ul></div>
+<div class="plan"><h3>Starter</h3><div class="price">1,490 ฿<small> /เดือน</small></div><div class="small mut">อาคารหรือโรงงานเล็ก</div><div class="lim"><span><i data-lucide="users"></i>5 ผู้ใช้</span><span><i data-lucide="cpu"></i>100 เครื่อง</span></div><ul><li>แจ้งซ่อมด้วย QR และใบงานซ่อม</li><li>เตือนตรวจเช็กตามรอบ</li><li>แอปมือถือสำหรับช่าง</li></ul></div>
+<div class="plan hl"><h3>Pro <span class="pill" style="background:var(--y);color:#0b0b0c">Best seller</span></h3><div class="price">3,990 ฿<small> /เดือน</small></div><div class="small mut">โรงงานขนาดกลาง โรงแรม</div><div class="lim"><span><i data-lucide="users"></i>20 ผู้ใช้</span><span><i data-lucide="cpu"></i>1,000 เครื่อง</span></div><ul><li>ทุกอย่างใน Starter</li><li>คลังอะไหล่ และส่งงานให้ผู้รับเหมา</li><li>หน้าสรุปตัวเลข และแจ้งเตือนทาง LINE</li></ul></div>
+<div class="plan"><h3>Enterprise</h3><div class="price">12,000+ ฿<small> /เดือน</small></div><div class="small mut">หลายสาขา หลายโรงงาน</div><div class="lim"><span><i data-lucide="users"></i>ไม่จำกัด</span><span><i data-lucide="cpu"></i>ไม่จำกัด</span></div><ul><li>ทุกอย่างใน Pro</li><li>เชื่อมกับโปรแกรมอื่นของบริษัท</li><li>ทีมดูแลเฉพาะ และรับประกันระบบใช้งานได้</li></ul></div>
 </div>
-<table class="stack" style="margin-top:24px">
-<thead><tr><th>รายได้เสริม</th><th>รูปแบบ</th><th class="n">ราคาโดยประมาณ</th></tr></thead>
+<div class="defs">
+<div class="def rv"><h3><i data-lucide="users" class="ic"></i><span>User · "ผู้ใช้" คือใคร</span></h3><p style="margin:0">คนที่มีบัญชีและต้องล็อกอินเข้าระบบ</p><ul><li><b>นับ:</b> ช่างของลูกค้า หัวหน้าช่างหรือแอดมิน และผู้บริหาร</li><li><b>ไม่นับ:</b> คนแจ้งซ่อม (สแกน QR ได้ไม่จำกัด) และผู้รับเหมาที่รับงานผ่านลิงก์</li><li><b>ตัวอย่าง:</b> แพ็กเกจ 5 ผู้ใช้ = ช่าง 3 คน + หัวหน้า 1 คน + เจ้าของ 1 คน</li></ul></div>
+<div class="def rv"><h3><i data-lucide="cpu" class="ic"></i><span><span class="t" tabindex="0" data-k="asset">Asset</span> · "เครื่อง" คืออะไร</span></h3><p style="margin:0">ของ 1 ชิ้นที่ต้องดูแลและซ่อม ติด QR ของตัวเอง 1 อัน มีประวัติซ่อมแยกกัน</p><ul><li><b>ตัวอย่าง:</b> แอร์ 1 เครื่อง ลิฟต์ 1 ตัว ปั๊มน้ำ 1 ตัว เครื่องจักร 1 เครื่อง</li><li><b>ไม่นับเป็นเครื่อง:</b> อะไหล่ในคลัง เช่น หลอดไฟ สายพานสำรอง</li><li><b>ตัวอย่าง:</b> แพ็กเกจ 100 เครื่อง = แอร์ 60 + ปั๊ม 20 + เครื่องจักร 20</li></ul></div>
+</div>
+<table class="stack" style="margin-top:26px">
+<thead><tr><th>Other revenue · รายได้อื่น</th><th>จ่ายแบบไหน</th><th class="n">ราคาโดยประมาณ</th></tr></thead>
 <tbody>
-<tr><td>Setup + ย้ายข้อมูล asset</td><td>จ่ายครั้งเดียวตอนเริ่ม</td><td class="n">5,000–30,000 ฿</td></tr>
-<tr><td>Training ทีมช่าง</td><td>ครั้งละ / รอบ</td><td class="n">3,000–10,000 ฿</td></tr>
-<tr><td>IoT / Predictive maintenance</td><td>Add-on รายเดือน</td><td class="n">+1,500–5,000 ฿</td></tr>
-<tr><td>ส่วนลดจ่ายรายปี</td><td>จ่ายล่วงหน้า 12 เดือน</td><td class="n">ลด 15–20%</td></tr>
+<tr><td>ค่าตั้งค่าครั้งแรก + ใส่ข้อมูลเครื่อง + ทำ QR</td><td>จ่ายครั้งเดียวตอนเริ่ม</td><td class="n">5,000–30,000 ฿</td></tr>
+<tr><td>สอนการใช้งานทีมช่าง</td><td>ครั้งละ</td><td class="n">3,000–10,000 ฿</td></tr>
+<tr><td>เซนเซอร์เตือนก่อนเครื่องเสีย</td><td>บริการเสริมรายเดือน</td><td class="n">+1,500–5,000 ฿</td></tr>
+<tr><td>จ่ายล่วงหน้าทั้งปี</td><td>จ่ายครั้งเดียว 12 เดือน</td><td class="n">ลด 15–20%</td></tr>
 </tbody></table>
 <p class="note">ราคาและตัวเลขทั้งหมดในหน้านี้เป็นสมมติฐานเพื่อประกอบการศึกษา ไม่ใช่ราคาตลาดจริง</p>
 </div></section>
 
-<section class="band" id="cost"><div class="wrap rv">
-<h2>ต้นทุน: ลงทุนก้อนแรกสร้าง MVP แล้วจ่าย<em>ค่าดำเนินงานรายเดือน</em></h2>
+<section class="band" id="bm" style="background:var(--p)"><div class="wrap">
+<h2 class="rv">Business Model Canvas</h2>
+<p class="mut rv">สรุปภาพรวมธุรกิจใน 9 ช่อง ช่องสีแดงตรงกลางคือสิ่งที่ลูกค้าได้จากเรา</p>
+<div class="canvas">
+<div class="cv c-kp"><h3>Key Partners<small>คนที่ร่วมงานกับเรา</small></h3><ul><li>ผู้ให้บริการ server บนอินเทอร์เน็ต</li><li>LINE สำหรับส่งข้อความแจ้งเตือน</li><li>ร้านขายอุปกรณ์อุตสาหกรรม ช่วยแนะนำลูกค้า</li><li>ผู้ขายเซนเซอร์</li><li>บริษัทบริหารอาคาร</li></ul></div>
+<div class="cv c-ka"><h3>Key Activities<small>งานหลักที่เราทำ</small></h3><ul><li>พัฒนาและดูแลระบบ</li><li>ช่วยลูกค้าเริ่มใช้งาน</li><li>ขายให้ธุรกิจ</li></ul></div>
+<div class="cv c-kr"><h3>Key Resources<small>สิ่งที่เรามี</small></h3><ul><li>ทีมพัฒนาและทีมดูแลลูกค้า</li><li>ระบบที่ลูกค้าหลายรายใช้ร่วมกันได้</li><li>ข้อมูลประวัติการซ่อม</li></ul></div>
+<div class="cv c-vp"><h3>Value Proposition<small>สิ่งที่ลูกค้าได้</small></h3><ul><li>งานซ่อมไม่หลุด ติดตามได้ทุกขั้น</li><li>เครื่องเสียน้อยลงเพราะตรวจเช็กตามรอบ</li><li>ภาษาไทย ใช้ง่าย แจ้งผ่าน QR หรือ LINE</li><li>จ่ายรายเดือน ไม่ต้องลงทุนเครื่อง server</li><li>รายงานพร้อมใช้ตอนมีคนมาตรวจ</li></ul></div>
+<div class="cv c-cr"><h3>Customer Relationships<small>ดูแลลูกค้ายังไง</small></h3><ul><li>ทดลองใช้ฟรี 14–30 วัน</li><li>ทีมช่วยตั้งค่าตอนเริ่ม</li><li>ช่วยเหลือผ่าน LINE หรือแชต</li></ul></div>
+<div class="cv c-ch"><h3>Channels<small>ลูกค้าเจอเราทางไหน</small></h3><ul><li>เว็บไซต์ Facebook LinkedIn</li><li>งานแสดงสินค้าอุตสาหกรรม</li><li>ตัวแทนขาย</li><li>ทีมขายเข้าพบบริษัทใหญ่</li></ul></div>
+<div class="cv c-cs"><h3>Customer Segments<small>ลูกค้าของเรา</small></h3><ul><li>โรงงานขนาดกลางและเล็ก</li><li>อาคาร คอนโด</li><li>โรงแรม</li><li>โรงพยาบาล คลินิก</li><li>สถานศึกษา หน่วยงาน</li></ul></div>
+<div class="cv c-co"><h3>Cost Structure<small>เงินจ่ายออกไปกับอะไร</small></h3><ul><li>เงินเดือนทีม (ก้อนใหญ่สุด)</li><li>ค่า server และเครื่องมือทำงาน</li><li>การตลาดและงานขาย</li><li>ฝ่ายช่วยเหลือลูกค้าและค่าออฟฟิศ</li></ul></div>
+<div class="cv c-rs"><h3>Revenue Streams<small>เงินเข้ามาจากไหน</small></h3><ul><li>ค่าเช่าใช้รายเดือนหรือรายปี (รายได้หลัก เข้าทุกเดือน)</li><li>ค่าตั้งค่าและสอนใช้งานครั้งแรก</li><li>บริการเสริม เช่น เซนเซอร์ เชื่อมโปรแกรมอื่น</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="cost"><div class="wrap">
+<h2 class="rv">Cost: ลงทุนก้อนแรกเพื่อสร้างระบบ แล้วมี<em>ค่าใช้จ่ายทุกเดือน</em></h2>
 <div class="grid">
-<div class="box"><h3>เงินลงทุนเริ่มต้น ~1.2 ล้านบาท</h3>
+<div class="box rv"><h3>เงินลงทุนก้อนแรก ~1.2 ล้านบาท</h3><p class="small mut">ใช้สร้าง<span class="t" tabindex="0" data-k="mvp">ระบบเวอร์ชันแรก</span>ให้พร้อมขาย ใช้เวลาประมาณ 6 เดือน</p>
 <table><tbody>
-<tr><td>ทีม dev 4 คน × 6 เดือน (MVP)</td><td class="n">840,000</td></tr>
-<tr><td>UX/UI design</td><td class="n">120,000</td></tr>
-<tr><td>Infra, เครื่องมือ, จดบริษัท/กฎหมาย</td><td class="n">90,000</td></tr>
+<tr><td>ทีมพัฒนา 4 คน × 6 เดือน</td><td class="n">840,000</td></tr>
+<tr><td>ออกแบบหน้าจอ</td><td class="n">120,000</td></tr>
+<tr><td>server เครื่องมือ จดบริษัท</td><td class="n">90,000</td></tr>
 <tr><td>การตลาดช่วงเปิดตัว</td><td class="n">150,000</td></tr>
-<tr><td><b>รวม</b></td><td class="n"><b style="color:var(--r2)">1,200,000</b></td></tr>
+<tr><td><b>รวม</b></td><td class="n"><b style="color:var(--y)">1,200,000</b></td></tr>
 </tbody></table></div>
-<div class="box"><h3>ค่าดำเนินงาน ~150,000 บาท/เดือน</h3>
+<div class="box rv"><h3>ค่าใช้จ่ายประจำ ~150,000 บาท/เดือน</h3><p class="small mut">จ่ายทุกเดือนหลังเปิดให้ใช้ ไม่ว่าจะมีลูกค้ากี่ราย</p>
 <table><tbody>
-<tr><td>ทีม dev + support 3 คน</td><td class="n">105,000</td></tr>
-<tr><td>Cloud (server, DB, storage)</td><td class="n">12,000</td></tr>
-<tr><td>การตลาด/โฆษณา</td><td class="n">25,000</td></tr>
-<tr><td>อื่นๆ (LINE API, software)</td><td class="n">8,000</td></tr>
-<tr><td><b>รวม</b></td><td class="n"><b style="color:var(--r2)">150,000</b></td></tr>
+<tr><td>ทีมพัฒนาและดูแลลูกค้า 3 คน</td><td class="n">105,000</td></tr>
+<tr><td>ค่า server</td><td class="n">12,000</td></tr>
+<tr><td>โฆษณาและการตลาด</td><td class="n">25,000</td></tr>
+<tr><td>อื่นๆ (ค่าส่งข้อความ LINE โปรแกรม)</td><td class="n">8,000</td></tr>
+<tr><td><b>รวม</b></td><td class="n"><b style="color:var(--y)">150,000</b></td></tr>
 </tbody></table></div>
 </div>
 </div></section>
 
 <style>
 #payback{background:var(--p)}
-.calc{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px;align-items:start}
+.calc{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}
 .ctl label{display:block;font-size:14.5px;margin-bottom:14px}
 .ctl .v{float:right;font:700 15px 'Chakra Petch',sans-serif;white-space:nowrap;color:var(--r2)}
 .ctl input{width:100%;accent-color:var(--r);height:28px}
 .presets{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
 .presets button{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);min-height:40px;padding:0 14px;font-size:14px}
 .presets button[aria-pressed=true]{background:var(--r);box-shadow:none}
-.big{font:700 clamp(44px,6.5vw,76px) 'Chakra Petch',sans-serif;line-height:1;color:var(--r2)}
+.big{font:700 clamp(44px,6.5vw,76px) 'Chakra Petch','IBM Plex Sans Thai',sans-serif;line-height:1;color:var(--r2)}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
 .kpis div{background:var(--bg);border:1px solid var(--line);padding:10px 12px}
-.kpis b{display:block;font:700 19px 'Chakra Petch',sans-serif;white-space:nowrap}
+.kpis b{display:block;color:var(--y);font:700 19px 'Chakra Petch','IBM Plex Sans Thai',sans-serif;white-space:nowrap}
 .kpis span{font-size:13px;color:var(--mut)}
 .fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
 @media(max-width:760px){.calc{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}}
 </style>
-<section class="band" id="payback"><div class="wrap rv">
-<h2>คืนทุน: ปรับสมมติฐาน แล้วดูว่า<em>ทุนกลับมาเดือนไหน</em></h2>
+<section class="band" id="payback"><div class="wrap">
+<h2 class="rv">Payback: ลองปรับตัวเลข แล้วดูว่า<em>ได้ทุนคืนเดือนไหน</em></h2>
 <div class="calc">
 <div class="ctl">
 <div class="presets" role="group" aria-label="สถานการณ์">
-<button type="button" data-p="0">ระวัง</button><button type="button" data-p="1">ปกติ</button><button type="button" data-p="2">ดี</button>
+<button type="button" data-p="0">Worst case</button><button type="button" data-p="1">Base case</button><button type="button" data-p="2">Best case</button>
 </div>
 <label>ลูกค้าใหม่ต่อเดือน <span class="v" id="vN"></span><input type="range" id="iN" min="1" max="20" step="1"></label>
-<label>รายได้เฉลี่ยต่อลูกค้า (ARPU) <span class="v" id="vA"></span><input type="range" id="iA" min="1000" max="8000" step="100"></label>
-<label>อัตราลูกค้ายกเลิก (churn) / เดือน <span class="v" id="vC"></span><input type="range" id="iC" min="0" max="6" step="0.5"></label>
-<label>ค่าดำเนินงานต่อเดือน <span class="v" id="vO"></span><input type="range" id="iO" min="80000" max="300000" step="5000"></label>
-<label>เงินลงทุนเริ่มต้น <span class="v" id="vI"></span><input type="range" id="iI" min="500000" max="3000000" step="50000"></label>
-<p class="small mut">ค่า setup คิด 5,000 บาทต่อลูกค้าใหม่ คำนวณ 60 เดือน แบบง่าย: ค่าดำเนินงานคงที่ ไม่เพิ่มตามจำนวนลูกค้า กำไรช่วงปลายจึงสูงกว่าความจริง</p>
+<label><span class="t" tabindex="0" data-k="arpu">ค่าเช่าเฉลี่ยต่อลูกค้า</span> ต่อเดือน <span class="v" id="vA"></span><input type="range" id="iA" min="1000" max="8000" step="100"></label>
+<label><span class="t" tabindex="0" data-k="churn">ลูกค้าที่เลิกใช้</span> ต่อเดือน <span class="v" id="vC"></span><input type="range" id="iC" min="0" max="6" step="0.5"></label>
+<label>ค่าใช้จ่ายประจำต่อเดือน <span class="v" id="vO"></span><input type="range" id="iO" min="80000" max="300000" step="5000"></label>
+<label>เงินลงทุนก้อนแรก <span class="v" id="vI"></span><input type="range" id="iI" min="500000" max="3000000" step="50000"></label>
+<p class="small mut">คิดค่าตั้งค่าครั้งแรก 5,000 บาทต่อลูกค้าใหม่ คำนวณ 5 ปี เป็นการคิดแบบง่าย ค่าใช้จ่ายประจำไม่เพิ่มตามจำนวนลูกค้า กำไรช่วงปลายจึงสูงกว่าความจริง</p>
 </div>
 <div>
-<div class="small mut">คืนทุนในเดือนที่</div>
+<div class="small mut">ได้ทุนคืนในเดือนที่</div>
 <div class="big" id="res" aria-live="polite">–</div>
 <div class="kpis">
-<div><b id="kB">–</b><span>เริ่มมีกำไรรายเดือน</span></div>
-<div><b id="kL">–</b><span>ลูกค้าที่ต้องมีเพื่อคุ้มทุนรายเดือน</span></div>
+<div><b id="kB">–</b><span>เริ่มมีกำไรในแต่ละเดือน</span></div>
+<div><b id="kL">–</b><span>ลูกค้าที่ต้องมีเพื่อให้รายได้พอจ่ายรายเดือน</span></div>
 <div><b id="k5">–</b><span>กำไรสะสมเมื่อครบ 5 ปี</span></div>
 </div>
-<div class="fig"><svg id="ch" role="img" aria-label="กราฟกระแสเงินสดสะสม 60 เดือน"></svg></div>
-<p class="small mut">เส้นแดง = เงินสดสะสม (ติดลบคือยังไม่คืนทุน) · จุดขาว = เดือนที่คืนทุน</p>
+<div class="fig"><svg id="ch" role="img" aria-label="กราฟเงินสะสม 60 เดือน"></svg></div>
+<p class="small mut">เส้นแดง = เงินสะสม (ต่ำกว่า 0 คือยังไม่ได้ทุนคืน) · จุดขาว = เดือนที่ได้ทุนคืน</p>
 </div>
 </div>
 </div></section>
@@ -365,73 +607,155 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .vd{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
 .vd ul{margin:0;padding-left:18px;color:#d4d4d8}
 .yes{border-color:var(--r)!important;box-shadow:inset 0 3px var(--r)}
-footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font-size:13.5px;color:var(--mut)}
-footer .in{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </style>
-<section class="band" id="verdict"><div class="wrap rv">
-<h2>คุ้มลงทุนไหม: <em>คุ้ม</em> ถ้าได้ลูกค้าราว 6–8 รายต่อเดือนและ churn ต่ำ</h2>
-<p>ในกรณีปกติ (ลูกค้าใหม่ 8 ราย/เดือน, ARPU 3,000 บาท, churn 2%) โปรเจกต์ใช้ทุนประมาณ 1.2 ล้านบาท และคืนทุนในราว 17 เดือน (ประมาณ 1.5 ปี) หลังจากนั้นกำไรโตเร็วเพราะรายได้สะสมทุกเดือนแต่ต้นทุนแทบคงที่ ถ้าหาลูกค้าได้เพียง 4 ราย/เดือน จะคืนทุนช้าลงเป็นราว 3 ปี (33–40 เดือน) จึงควรใช้ตัวคำนวณด้านบนทดสอบหลายสถานการณ์</p>
+<section class="band" id="verdict"><div class="wrap">
+<h2 class="rv">Worth it? <em class="yl">คุ้ม</em> ถ้าได้ลูกค้าใหม่เดือนละ 6–8 ราย และลูกค้าไม่ค่อยเลิกใช้</h2>
+<p class="rv">กรณีปกติ คือได้ลูกค้าใหม่เดือนละ 8 ราย แต่ละรายจ่ายเฉลี่ย 3,000 บาทต่อเดือน และเลิกใช้เดือนละ 2% แบบนี้ใช้ทุนประมาณ 1.2 ล้านบาท และได้ทุนคืนในราว 17 เดือน (ประมาณ 1 ปีครึ่ง) หลังจากนั้นกำไรโตเร็ว เพราะลูกค้าจ่ายซ้ำทุกเดือน แต่ค่าใช้จ่ายแทบไม่เพิ่ม ถ้าได้ลูกค้าใหม่แค่เดือนละ 4 ราย จะได้ทุนคืนช้าลงเป็นราว 3 ปี (33–40 เดือน)</p>
 <div class="vd">
-<div class="box yes"><h3>เหตุผลที่คุ้ม</h3><ul>
-<li>Recurring revenue คาดการณ์รายได้ได้</li>
-<li>Gross margin สูง (ต้นทุน cloud ต่อลูกค้าต่ำ)</li>
-<li>เมื่อใช้แล้ว ข้อมูล asset อยู่ในระบบ ลูกค้าเปลี่ยนเจ้ายาก</li>
-<li>SME ไทยจำนวนมากยังใช้กระดาษ/Excel ตลาดยังเปิด</li>
-<li>ต่อยอด IoT / predictive maintenance ได้</li>
+<div class="box yes rv"><h3>ทำไมคุ้ม</h3><ul>
+<li>รายได้เข้าซ้ำทุกเดือน คาดการณ์ได้</li>
+<li>ค่า server ต่อลูกค้า 1 รายถูกมาก กำไรต่อรายจึงสูง</li>
+<li>พอใส่ข้อมูลเครื่องครบแล้ว ลูกค้าไม่อยากย้ายไปใช้เจ้าอื่น</li>
+<li>ธุรกิจไทยจำนวนมากยังใช้กระดาษและ Excel ตลาดยังกว้าง</li>
+<li>ต่อยอดเป็นเซนเซอร์ และแพ็กเกจที่มีช่างของเราเองในอนาคตได้</li>
 </ul></div>
-<div class="box"><h3>ความเสี่ยงที่ต้องระวัง</h3><ul>
-<li>คู่แข่งต่างประเทศ เช่น UpKeep, MaintainX, Fiix, Limble</li>
-<li>วงจรขาย B2B ยาว ลูกค้าตัดสินใจช้า</li>
-<li>ช่างบางกลุ่มไม่ถนัดใช้ app ต้องทำให้ง่ายมาก</li>
-<li>Churn สูงถ้า onboarding ไม่ดี</li>
-<li>ต้องดูแลความปลอดภัยข้อมูลและ PDPA</li>
+<div class="box rv"><h3>ต้องระวังอะไร</h3><ul>
+<li>มีคู่แข่งต่างประเทศ เช่น UpKeep, MaintainX, Fiix, Limble</li>
+<li>ขายให้บริษัทใช้เวลานาน ลูกค้าตัดสินใจช้า</li>
+<li>ช่างบางคนไม่ถนัดใช้แอป ต้องทำให้ง่ายมาก</li>
+<li>ถ้าช่วยลูกค้าเริ่มใช้ไม่ดี ลูกค้าจะเลิกเร็ว</li>
+<li>ต้องดูแลความปลอดภัยของข้อมูล ตาม<span class="t" tabindex="0" data-k="pdpa">กฎหมายข้อมูลส่วนบุคคล</span></li>
 </ul></div>
-<div class="box"><h3>ตัวชี้วัดที่ต้องติดตาม</h3><ul>
-<li>MRR (รายได้ประจำต่อเดือน) และอัตราเติบโต</li>
-<li>Churn rate ต่อเดือน</li>
-<li>CAC (ต้นทุนหาลูกค้า 1 ราย) เทียบ LTV</li>
-<li>เป้าหมาย LTV : CAC ≥ 3 : 1</li>
-<li>Trial → paid conversion</li>
+<div class="box rv"><h3>ตัวเลขที่ต้องคอยดู</h3><ul>
+<li><span class="t" tabindex="0" data-k="mrr">รายได้ที่เข้าซ้ำทุกเดือน</span> และโตเร็วแค่ไหน</li>
+<li><span class="t" tabindex="0" data-k="churn">ลูกค้าเลิกใช้</span>เดือนละกี่ %</li>
+<li><span class="t" tabindex="0" data-k="cac">ต้นทุนหาลูกค้า 1 ราย</span> เทียบกับ<span class="t" tabindex="0" data-k="ltv">เงินที่ลูกค้าจ่ายตลอดการใช้</span> ควรได้คืนอย่างน้อย 3 เท่า</li>
+<li>คนที่ทดลองใช้ฟรี กลายเป็นลูกค้าที่จ่ายเงินกี่ %</li>
 </ul></div>
 </div>
 </div></section>
 
+<style>
+#glossary{background:var(--p)}
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 28px;margin:20px 0 0}
+.gl div{padding:12px 0;border-bottom:1px solid var(--line);scroll-margin-top:80px}
+.gl div:target{background:#2a0507;outline:1px solid var(--r);padding-inline:10px}
+.gl dt{font:700 15.5px 'Chakra Petch','IBM Plex Sans Thai',sans-serif;color:var(--r2)}
+.gl dd{margin:2px 0 0;color:#d4d4d8;font-size:15px}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font-size:13.5px;color:var(--mut)}
+footer .in{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<section class="band" id="glossary"><div class="wrap">
+<h2 class="rv">Glossary · คำศัพท์</h2>
+<p class="mut rv">คำที่มีเส้นประสีแดงใต้ตัวอักษร เอาเมาส์ชี้หรือแตะเพื่อดูคำอธิบายได้ ส่วนนี้รวมศัพท์ทุกคำไว้ที่เดียว</p>
+<dl class="gl" id="gl"></dl>
+</div></section>
+
+<div class="haz" aria-hidden="true"></div>
 <footer><div class="in"><span><b style="color:#fff">เสี่ยซ่อมให้</b> · Sia Sorm Hai · Maintenance Management SaaS</span><span>สรุปประกอบวิชา Software Engineering · ตัวเลขทางการเงินเป็นสมมติฐาน</span></div></footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
 const fmt=n=>Math.round(n).toLocaleString('en-US');
-const words=['แจ้งซ่อม','มอบงาน','ช่างรับงาน','ซ่อมเสร็จ','ปิดงาน','PM อัตโนมัติ','สแกน QR','ลด downtime'];
-const t=words.map(w=>`<span>${w}</span><span>✦</span>`).join('');$('tick').innerHTML=t+t;
+const G={
+saas:['SaaS (Software as a Service)','โปรแกรมที่เช่าใช้ผ่านอินเทอร์เน็ต จ่ายรายเดือน ไม่ต้องติดตั้งหรือดูแลเครื่องเอง'],
+cmms:['CMMS','ชื่อเรียกโปรแกรมจัดการงานซ่อมบำรุง (Computerized Maintenance Management System)'],
+wo:['Work Order (ใบงานซ่อม)','งานซ่อม 1 งาน บอกว่าซ่อมอะไร ที่ไหน ใครรับผิดชอบ และตอนนี้อยู่ขั้นไหน'],
+pm:['PM (Preventive Maintenance)','การตรวจเช็กและดูแลเครื่องตามรอบก่อนจะเสีย เช่น ล้างแอร์ทุก 3 เดือน'],
+asset:['Asset (เครื่อง/อุปกรณ์)','ของ 1 ชิ้นที่ต้องดูแล ติด QR 1 อัน มีประวัติซ่อมของตัวเอง เช่น แอร์ 1 เครื่อง'],
+user:['User (ผู้ใช้)','คนที่มีบัญชีและต้องล็อกอิน นับในแพ็กเกจ ได้แก่ ช่าง หัวหน้า ผู้บริหาร'],
+dash:['Dashboard','หน้าสรุปตัวเลขและกราฟในหน้าเดียว'],
+kpi:['KPI','ตัวเลขที่ใช้วัดผลงาน เช่น ซ่อมเสร็จตรงเวลากี่ %'],
+downtime:['Downtime','ช่วงเวลาที่เครื่องหยุดใช้งานเพราะเสีย'],
+mttr:['MTTR','เวลาเฉลี่ยตั้งแต่เครื่องเสียจนซ่อมเสร็จ ยิ่งน้อยยิ่งดี'],
+mtbf:['MTBF','เวลาเฉลี่ยที่เครื่องใช้งานได้ก่อนจะเสียครั้งต่อไป ยิ่งมากยิ่งดี'],
+offline:['Offline','ใช้งานได้ตอนไม่มีอินเทอร์เน็ต แล้วส่งข้อมูลเมื่อกลับมามีสัญญาณ'],
+multi:['Multi-tenant','ลูกค้าหลายรายใช้ระบบเดียวกัน แต่ข้อมูลแยกกัน มองไม่เห็นของกันและกัน'],
+rbac:['RBAC','การกำหนดสิทธิ์ตามตำแหน่ง ว่าใครเห็นหรือแก้อะไรได้บ้าง'],
+vendor:['Vendor / Contractor','ผู้รับเหมาหรือบริษัทภายนอกที่ลูกค้าจ้างมาซ่อม'],
+ma:['MA (Maintenance Agreement)','สัญญาจ้างดูแลเครื่องเป็นรายปี'],
+iot:['IoT','อุปกรณ์หรือเซนเซอร์ที่ส่งข้อมูลผ่านอินเทอร์เน็ต เช่น วัดอุณหภูมิหรือแรงสั่นของเครื่อง'],
+pdm:['Predictive Maintenance','ใช้ข้อมูลจากเซนเซอร์เดาล่วงหน้าว่าเครื่องใกล้จะเสีย'],
+api:['API','ช่องทางให้โปรแกรมอื่นของบริษัทเชื่อมข้อมูลกับระบบเรา'],
+sso:['SSO','ล็อกอินครั้งเดียวด้วยบัญชีของบริษัท ไม่ต้องจำรหัสใหม่'],
+sla:['SLA','สัญญาว่าระบบต้องใช้งานได้ตามระดับที่ตกลง เช่น 99.9% ของเวลา'],
+sub:['Subscription','ค่าสมาชิกหรือค่าเช่าใช้รายเดือน/รายปี'],
+setup:['Setup fee','ค่าตั้งค่าครั้งแรก ใส่ข้อมูลเครื่องและทำ QR'],
+addon:['Add-on','ความสามารถเสริมที่ซื้อเพิ่มได้'],
+trial:['Free trial','ช่วงทดลองใช้ฟรีก่อนตัดสินใจจ่าย'],
+onb:['Onboarding','การช่วยลูกค้าตั้งค่าและเริ่มใช้งานจริง'],
+cloud:['Cloud','เครื่อง server ของผู้ให้บริการบนอินเทอร์เน็ต ลูกค้าไม่ต้องตั้งเครื่องเอง'],
+mrr:['Recurring revenue / MRR','รายได้ที่เข้ามาซ้ำทุกเดือนจากค่าเช่าใช้'],
+arpu:['ARPU','รายได้เฉลี่ยที่ได้จากลูกค้า 1 ราย ต่อเดือน'],
+churn:['Churn','สัดส่วนลูกค้าที่เลิกใช้ในแต่ละเดือน'],
+cac:['CAC','ต้นทุนการหาลูกค้าใหม่ 1 ราย เช่น ค่าโฆษณาและค่าทีมขาย'],
+ltv:['LTV','เงินทั้งหมดที่ลูกค้า 1 รายจ่ายให้เราตลอดช่วงที่ใช้'],
+gm:['Gross margin','กำไรขั้นต้น คือรายได้หักต้นทุนที่ใช้ให้บริการโดยตรง'],
+mvp:['MVP','ระบบเวอร์ชันแรกที่มีเฉพาะส่วนจำเป็น ไว้เปิดขายจริงก่อนแล้วค่อยเพิ่ม'],
+b2b:['B2B','การขายให้ธุรกิจหรือองค์กร ไม่ได้ขายให้คนทั่วไป'],
+bmc:['Business Model Canvas','ตาราง 9 ช่องที่สรุปภาพรวมของธุรกิจในหน้าเดียว'],
+pdpa:['PDPA','กฎหมายคุ้มครองข้อมูลส่วนบุคคลของไทย']
+};
+$('gl').innerHTML=Object.entries(G).map(([k,[t,d]])=>`<div id="g-${k}"><dt>${t}</dt><dd>${d}</dd></div>`).join('');
+
+const words=['สแกน QR','แจ้งซ่อม','ส่งงานให้ช่าง','ซ่อมเสร็จ','ปิดงาน','ตรวจเช็กตามรอบ','เครื่องเสียน้อยลง'];
+const tk=words.map(w=>`<span>${w}</span><span>✦</span>`).join('');$('tick').innerHTML=tk+tk;
+
+const T=(k,txt)=>`<span class="t" tabindex="0" data-k="${k}">${txt}</span>`;
 const mods=[
-['Asset Management','core',['ทะเบียนเครื่องจักร/อุปกรณ์ + QR code','ประวัติซ่อม คู่มือ รูป warranty','โครงสร้าง site › อาคาร › ห้อง']],
-['Work Order','core',['สร้าง มอบหมาย ติดตามสถานะ','ลำดับความสำคัญ และ checklist','แนบรูปก่อน/หลังซ่อม, เวลาที่ใช้']],
-['Maintenance Request','core',['แจ้งซ่อมผ่าน QR / เว็บ / LINE','ผู้แจ้งไม่ต้องมีบัญชี','ติดตามสถานะงานที่แจ้ง']],
-['Preventive Maintenance','core',['รอบตามเวลา หรือตามชั่วโมงใช้งาน','สร้าง work order อัตโนมัติ','ปฏิทินงาน PM']],
-['Mobile App (ช่าง)','core',['รับงาน อัปเดตสถานะ ถ่ายรูป','ใช้ offline ได้ ซิงก์ทีหลัง','สแกน QR เปิดประวัติเครื่อง']],
-['Notification','core',['แจ้งเตือน LINE / email / push','เตือนงานเลยกำหนด','สรุปงานรายวันให้หัวหน้า']],
-['Inventory / Spare Parts','pro',['สต็อกอะไหล่ ตัดอัตโนมัติจากงาน','จุดสั่งซื้อขั้นต่ำ','ใบขอซื้อ (PR/PO)']],
-['Vendor & Contractor','pro',['ทะเบียนผู้รับเหมา สัญญา MA','มอบงานให้ภายนอก','ประเมินผลงานผู้รับเหมา']],
-['Reports & Dashboard','pro',['Downtime, MTTR, MTBF','ค่าใช้จ่ายต่อ asset / แผนก','Export Excel / PDF']],
-['Admin & Billing','core',['ผู้ใช้ บทบาท สิทธิ์ (RBAC)','Multi-tenant แยกข้อมูลลูกค้า','จัดการแพ็กเกจและใบแจ้งหนี้']],
-['IoT & Predictive','add',['รับค่าเซนเซอร์ (อุณหภูมิ สั่น)','สร้างงานเมื่อค่าเกินเกณฑ์','คาดการณ์เครื่องเสียล่วงหน้า']]
+['cpu','Asset Registry','ทะเบียนเครื่อง','core',`เก็บรายชื่อ${T('asset','เครื่อง')}ทั้งหมด พร้อม QR ประวัติซ่อม คู่มือ และวันหมดประกัน`],
+['clipboard-list','Work Orders','ใบงานซ่อม','core',`ทุกงานเป็น${T('wo','ใบงาน')} รู้ว่าใครทำ อยู่ขั้นไหน มีรูปก่อนและหลังซ่อม`],
+['qr-code','QR Request','แจ้งซ่อมด้วย QR','core','สแกนแล้วแจ้งได้ทันที ไม่ต้องลงแอป ไม่ต้องมีบัญชี แจ้งทาง LINE หรือเว็บก็ได้'],
+['calendar-check','Preventive Maintenance','ตรวจเช็กตามรอบ','core',`ตั้ง${T('pm','รอบตรวจเช็ก')}ตามวันหรือตามชั่วโมงที่เครื่องทำงาน ระบบเปิดงานให้เอง`],
+['smartphone','Technician App','แอปช่าง','core',`รับงาน ถ่ายรูป บันทึกอะไหล่ ใช้ได้แม้${T('offline','ไม่มีเน็ต')}`],
+['bell','Notifications','แจ้งเตือน','core','ส่งข้อความทาง LINE อีเมล หรือมือถือ เมื่อมีงานใหม่ งานเลยกำหนด หรือซ่อมเสร็จ'],
+['users','Users &amp; Roles','คนและสิทธิ์','core',`เพิ่มคนเข้าระบบ และ${T('rbac','กำหนดว่าใครเห็นอะไร')} ข้อมูลแต่ละบริษัทแยกกัน`],
+['boxes','Spare Parts','คลังอะไหล่','pro','รู้ว่าอะไหล่เหลือเท่าไร ระบบตัดของออกเมื่อช่างใช้ และเตือนเมื่อใกล้หมด'],
+['truck','Contractors','ผู้รับเหมา','pro',`เก็บรายชื่อ${T('vendor','ผู้รับเหมา')}และ${T('ma','สัญญาดูแลรายปี')} ส่งงานให้ผ่านลิงก์ และให้คะแนนผลงาน`],
+['chart-column','Reports &amp; Dashboard','รายงาน','pro',`${T('dash','หน้าสรุป')}ค่าใช้จ่าย ${T('downtime','เวลาที่เครื่องหยุด')} และ${T('mttr','เวลาซ่อมเฉลี่ย')} ส่งออกเป็น Excel หรือ PDF ได้`],
+['scan-line','IoT Sensors','เซนเซอร์เตือนก่อนเสีย','add',`ติด${T('iot','เซนเซอร์')}วัดอุณหภูมิหรือแรงสั่น ระบบ${T('pdm','เตือนล่วงหน้า')}เมื่อค่าผิดปกติ`]
 ];
 const lvTxt={core:'Core',pro:'Pro',add:'Add-on'};
-$('mods').innerHTML=mods.map(([t,l,b])=>`<div class="mod"><h3>${t}<span class="lv ${l}">${lvTxt[l]}</span></h3><ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+$('mods').innerHTML=mods.map(([ic,t,th,l,d])=>`<div class="mod"><h3><i data-lucide="${ic}" class="ic"></i><span>${t}<small>${th}</small></span><span class="lv ${l}">${lvTxt[l]}</span></h3><p>${d}</p></div>`).join('');
 
+// tooltip
+const tip=$('tip');let cur=null;
+const show=el=>{const g=G[el.dataset.k];if(!g)return;cur=el;tip.innerHTML=`<b>${g[0]}</b>${g[1]}`;tip.classList.add('on');
+const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+let x=Math.min(Math.max(8,r.left+r.width/2-w/2),innerWidth-w-8),y=r.top-h-10;if(y<8)y=r.bottom+10;tip.style.left=x+'px';tip.style.top=y+'px'};
+const hide=()=>{cur=null;tip.classList.remove('on')};
+document.addEventListener('pointerover',e=>{const t=e.target.closest('.t');if(t)show(t);else if(cur&&e.pointerType==='mouse')hide()});
+document.addEventListener('focusin',e=>{const t=e.target.closest('.t');t?show(t):hide()});
+document.addEventListener('click',e=>{const t=e.target.closest('.t');t?show(t):hide()});
+addEventListener('scroll',hide,{passive:true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+
+// hero phone steps
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const lis=[...document.querySelectorAll('#steps li')],pills=['แจ้งแล้ว','มอบงานแล้ว','รับงานแล้ว','กำลังซ่อม','ปิดงาน'];
 let step=3;
 const paint=()=>{lis.forEach((li,i)=>{li.className=i<step?'on':i===step?'now':''});$('woPill').textContent=step>4?'เสร็จแล้ว ✓':pills[step]};
-paint();
-if(!still)setInterval(()=>{step=(step+1)%6;paint()},1500);
+paint();if(!still)setInterval(()=>{step=(step+1)%6;paint()},1500);
 
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// screens
+const wk=[['W1',31],['W2',38],['W3',35],['W4',44],['W5',41],['W6',52]],mxw=Math.max(...wk.map(w=>w[1]));
+$('bars').innerHTML=wk.map(([l,v])=>`<div>${v}<s style="height:${v/mxw*100}%"></s>${l}</div>`).join('');
+const kb=[['New',[['WO-1033','Parking lights out (3 spots)','Normal','—'],['WO-1031','Air compressor CP-03 leak','High','—']]],
+['Assigned',[['WO-1029','Replace motor bearing M-12','Normal','SM'],['WO-1028','PM Passenger lift #2','PM','MA']]],
+['In progress',[['WO-1024','AC Meeting room 302 not cooling','High','TN'],['WO-1022','Conveyor L2 jamming','High','KG']]],
+['Done',[['WO-1019','Restroom pipe leak, 2F','Normal','SM'],['WO-1017','PM Film sealer PK-1','PM','TN']]]];
+$('kb').innerHTML=kb.map(([h,cs])=>`<div class="col"><h4>${h}<span>${cs.length}</span></h4>${cs.map(([id,t,pr,a])=>`<div class="card"><div class="id">${id}</div><b>${t}</b><div class="ft"><span class="pr${pr==='High'?' h':''}">${pr}</span><span class="av">${a}</span></div></div>`).join('')}</div>`).join('');
+const urls={dash:'dashboard',wo:'work-orders',req:'r/AC-B3-07',as:'assets/AC-B3-07'};
+const tabs=[...document.querySelectorAll('[role=tab]')];
+const sel=t=>{tabs.forEach(b=>{const on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$(b.getAttribute('aria-controls')).hidden=!on});$('url').textContent='app.siasormhai.co/'+urls[t.id.slice(2)]};
+tabs.forEach((b,i)=>{b.addEventListener('click',()=>sel(b));b.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=tabs[(i+d+tabs.length)%tabs.length];sel(n);n.focus()}})});
+sel(tabs[0]);
 
-$('copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('descText').textContent);$('copyBtn').textContent='คัดลอกแล้ว'}catch(e){const r=document.createRange();r.selectNodeContents($('descText'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('copyBtn').textContent='เลือกแล้ว กด Ctrl+C'}setTimeout(()=>$('copyBtn').textContent='คัดลอก',2500)});
-
+// payback calculator
 const P=[{n:4,a:2800,c:3,o:150000,i:1200000},{n:8,a:3000,c:2,o:150000,i:1200000},{n:12,a:3300,c:1.5,o:160000,i:1200000}];
 const ins={n:$('iN'),a:$('iA'),c:$('iC'),o:$('iO'),i:$('iI')};
 const SETUP=5000,M=60;
@@ -445,7 +769,7 @@ function draw(){if(!last)return;const W=ch.clientWidth,H=ch.clientHeight;if(!W)r
 const pts=last.pts,mn=Math.min(...pts),mx=Math.max(0,...pts),pl=W<520?8:62,pr=10,pt=12,pb=26;
 const x=i=>pl+i/M*(W-pl-pr),y=v=>pt+(mx-v)/((mx-mn)||1)*(H-pt-pb);
 let g='<defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e5161d" stop-opacity=".35"/><stop offset="1" stop-color="#e5161d" stop-opacity="0"/></linearGradient></defs>';
-for(let k=0;k<=5;k++){const v=mn+(mx-mn)*k/5;g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="#2a2a2e"/>`;if(W>=520)g+=`<text x="${pl-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="#a1a1aa">${(v/1e6).toFixed(1)}M</text>`}
+for(let k=0;k<=5;k++){const v=mn+(mx-mn)*k/5;g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="#2a2a2e"/>`;if(W>=520)g+=`<text x="${pl-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="#a1a1aa">${(v/1e6).toFixed(1)} ล้าน</text>`}
 g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(0)}" y2="${y(0)}" stroke="#71717a" stroke-width="1.5"/>`;
 for(let m=0;m<=M;m+=12)g+=`<text x="${x(m)}" y="${H-6}" text-anchor="middle" font-size="12" fill="#a1a1aa">${W<520?m:'เดือน '+m}</text>`;
 const d=pts.map((v,i)=>`${i?'L':'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('');
@@ -467,6 +791,24 @@ document.querySelectorAll('.presets button').forEach(b=>b.addEventListener('clic
 Object.values(ins).forEach(el=>el.addEventListener('input',upd));
 setP(1);
 console.assert(sim(P[1]).pay===17,'base payback 17');
+console.assert(Object.keys(G).length>30&&[...document.querySelectorAll('.t')].every(t=>G[t.dataset.k]),'every term has a glossary entry');
+
+// icons
+if(window.lucide)lucide.createIcons({attrs:{'stroke-width':2}});
+
+// motion (GSAP): skipped when the library is missing or the reader prefers less motion
+if(window.gsap&&window.ScrollTrigger&&!still){
+gsap.registerPlugin(ScrollTrigger);
+gsap.timeline({defaults:{ease:'power3.out'}})
+.from('.hcopy>*',{y:30,opacity:0,duration:.7,stagger:.08})
+.from('.phw',{y:80,opacity:0,duration:.9},'-=.6')
+.from('.tag',{x:-80,rotate:-25,opacity:0,duration:.8},'-=.6')
+.from('.gear,.gear2,.wrench',{opacity:0,duration:.7,stagger:.1},'-=.6');
+gsap.utils.toArray('.rv').forEach(el=>gsap.from(el,{y:32,opacity:0,duration:.8,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}}));
+ScrollTrigger.batch('.qa .box,.pc,.mod,.plan,.cv,#pain .box,#cost .box,.stp',{start:'top 90%',once:true,onEnter:els=>gsap.from(els,{y:40,opacity:0,duration:.7,stagger:.08,ease:'power3.out'})});
+gsap.fromTo('#tlFill',{scaleY:0},{scaleY:1,ease:'none',scrollTrigger:{trigger:'#tl',start:'top 70%',end:'bottom 60%',scrub:true}});
+gsap.from('.win',{y:60,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.win',start:'top 85%',once:true}});
+}
 }
 </script>
 </body>
