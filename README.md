@@ -1,12 +1,14 @@
-# Maintenance Management SaaS
+# เสี่ยซ่อมให้ (Sia Sorm Hai)
 
-หน้าเว็บสรุปโปรเจกต์ **Maintenance Management SaaS** ระบบบริหารงานซ่อมบำรุง (CMMS) บนคลาวด์ ที่เก็บค่าบริการแบบ subscription
+> แจ้งปุ๊บ เสี่ยจัดช่างให้ปั๊บ
+
+หน้าเว็บสรุปโปรเจกต์ **เสี่ยซ่อมให้** — Maintenance Management SaaS ระบบบริหารงานซ่อมบำรุง (CMMS) บนคลาวด์ ที่เก็บค่าบริการแบบ subscription
 
 🔗 **ดูหน้าเว็บ:** https://patasinpatrick.github.io/maintenance-management-saas/
 
 ## Description
 
-Maintenance Management SaaS คือระบบบริหารงานซ่อมบำรุงบนคลาวด์สำหรับโรงงาน SME อาคาร โรงแรม และองค์กรที่มีเครื่องจักรหรืออุปกรณ์ต้องดูแล ผู้ใช้แจ้งซ่อมผ่าน QR code หรือ LINE แล้วระบบจะสร้าง work order และส่งให้ช่างผ่าน mobile app ช่างอัปเดตสถานะ แนบรูป และบันทึกอะไหล่ที่ใช้ ระบบตั้งรอบ PM ให้อัตโนมัติ ตัดสต็อกอะไหล่ และสรุป KPI เช่น downtime, MTTR, MTBF ให้ผู้บริหาร รายได้มาจากค่าสมาชิกรายเดือนตามแพ็กเกจ ค่า setup และ add-on คาดว่าจะคืนทุนภายในประมาณ 1.5–3 ปี
+เสี่ยซ่อมให้ (Sia Sorm Hai) คือ Maintenance Management SaaS ระบบบริหารงานซ่อมบำรุงบนคลาวด์สำหรับโรงงาน SME อาคาร โรงแรม และองค์กรที่มีเครื่องจักรหรืออุปกรณ์ต้องดูแล ผู้ใช้แจ้งซ่อมผ่าน QR code หรือ LINE แล้วระบบจะสร้าง work order และส่งให้ช่างผ่าน mobile app ช่างอัปเดตสถานะ แนบรูป และบันทึกอะไหล่ที่ใช้ ระบบตั้งรอบ PM ให้อัตโนมัติ ตัดสต็อกอะไหล่ และสรุป KPI เช่น downtime, MTTR, MTBF ให้ผู้บริหาร รายได้มาจากค่าสมาชิกรายเดือนตามแพ็กเกจ ค่า setup และ add-on คาดว่าจะคืนทุนภายในประมาณ 1.5–3 ปี
 
 ## ระบบทำงานอย่างไร
 
@@ -63,8 +65,9 @@ Maintenance Management SaaS คือระบบบริหารงานซ�
 ## Tech
 
 - ไฟล์เดียว `index.html` (HTML + CSS + JavaScript) ไม่มี build step และไม่ใช้ framework
-- Font: Schibsted Grotesk และ IBM Plex Sans Thai จาก Google Fonts
-- Responsive และรองรับ dark mode
+- Font: Chakra Petch และ IBM Plex Sans Thai จาก Google Fonts
+- ธีมดำแดง, responsive, มี animation (เฟือง ประแจ เส้นสแกน QR) และปิดได้ตาม prefers-reduced-motion
+- QR code ในหน้าแรกสแกนได้จริง ลิงก์ไปยังหน้า GitHub Pages นี้
 - Deploy ด้วย GitHub Pages จาก branch `main`
 
 ## รันบนเครื่อง
