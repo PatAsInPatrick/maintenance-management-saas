@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maintenance Management SaaS</title>
+<meta name="claude:search" content="หน้าเว็บสรุปโปรเจกต์ Maintenance Management SaaS (ระบบ CMMS บนคลาวด์) ครบทุกหัวข้อ: คืออะไร เพื่อใคร กลุ่มเป้าหมาย modules, business model, ช่องทางรายได้, ต้นทุน และเครื่องคำนวณระยะคืนทุนแบบปรับค่าได้ ดีไซน์ขาวเรียบ มีบล็อกสีเขียวและชมพู">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, clear, practical — like a good product one-pager
+   IDEA: a maintenance work order ticket / tag
+   PICTURE: a live-looking work order card moving through its steps
+   COLOUR+TYPE: white, emerald field, pale pink field, black; Schibsted Grotesk + IBM Plex Sans Thai
+   LAYOUT: page cut into flat rectangles like a box label */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0b0f0d,#eaf5ef);--mut:light-dark(#4b5651,#9fb3a9);--em:light-dark(#00a86b,#00a86b);--emi:light-dark(#fff,#04140d);--pk:light-dark(#ffd6e0,#3a1f27);--line:light-dark(#e3e8e5,#1c3329);--card:light-dark(#fff,#0a2218)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 'Schibsted Grotesk','IBM Plex Sans Thai',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.15;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:18px}
+p{margin:0 0 1em;max-width:70ch}.mut{color:var(--mut)}.small{font-size:13.5px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scroll-behavior:smooth}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.box{border:1.5px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--card)}
+.box p:last-child{margin:0}
+button{font:inherit;min-height:44px;border-radius:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);padding:0 18px;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1.5px solid var(--line)}
+nav .scroll{display:flex;gap:4px;padding:8px max(5vw,16px)}
+nav a{color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:8px;white-space:nowrap}
+nav a:hover{background:var(--pk)}
+@media(max-width:900px){nav{position:static}}
+</style>
+<nav aria-label="หัวข้อ"><div class="scroll wrap">
+<a href="#what">คืออะไร</a><a href="#who">เพื่อใคร</a><a href="#target">กลุ่มเป้าหมาย</a><a href="#modules">Modules</a><a href="#bm">Business Model</a><a href="#revenue">รายได้</a><a href="#cost">ต้นทุน</a><a href="#payback">คืนทุน</a><a href="#verdict">คุ้มไหม</a>
+</div></nav>
+
+<style>
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:0;max-width:1240px;margin:0 auto;border:1.5px solid var(--ink);border-radius:18px;overflow:hidden}
+.hero .l{padding:clamp(24px,4vw,48px)}
+.hero .r{background:var(--em);padding:clamp(24px,4vw,44px);display:flex;align-items:center;justify-content:center}
+.tag{display:inline-block;background:var(--pk);border-radius:999px;padding:4px 14px;font-size:14px;font-weight:600;margin-bottom:14px}
+.wo{width:100%;max-width:360px;background:var(--card);border-radius:16px;padding:18px;box-shadow:0 18px 0 -8px rgba(0,0,0,.18)}
+.wo .top{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;color:var(--mut)}
+.wo .ttl{margin:6px 0 4px;font-size:19px;font-weight:800;line-height:1.15}
+.pill{font-size:12.5px;padding:2px 10px;border-radius:999px;background:var(--pk);color:var(--ink);white-space:nowrap}
+.steps{list-style:none;margin:14px 0 0;padding:0}
+.steps li{display:flex;gap:10px;align-items:center;padding:7px 0;font-size:14.5px;border-top:1px dashed var(--line)}
+.dot{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:800;transition:.4s}
+.steps li.on .dot{background:var(--em);border-color:var(--em);color:#fff}
+.steps li.now .dot{border-color:var(--em);animation:p 1.2s infinite}
+@keyframes p{50%{box-shadow:0 0 0 6px rgba(0,168,107,.25)}}
+.steps .t{margin-left:auto;font-size:12.5px;color:var(--mut);white-space:nowrap}
+.desc{margin-top:22px;background:var(--pk);border-radius:14px;padding:16px 18px}
+.desc p{margin:0 0 10px;font-size:15.5px}
+.desc .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+</style>
+<header class="band">
+<div class="hero">
+<div class="l">
+<span class="tag">สรุปโปรเจกต์ · CMMS บนคลาวด์</span>
+<h1>Maintenance Management SaaS</h1>
+<p>ระบบบริหารงานซ่อมบำรุงแบบ subscription ที่รวมการแจ้งซ่อม มอบงานช่าง วางแผนบำรุงรักษาเชิงป้องกัน (PM) คุมอะไหล่ และดูรายงาน ไว้ในที่เดียว ใช้ได้ทั้งบนเว็บและมือถือ ไม่ต้องลง server เอง</p>
+<div class="desc" id="descBox">
+<p><b>Description (สรุปการทำงานคร่าวๆ)</b></p>
+<p id="descText">Maintenance Management SaaS คือระบบบริหารงานซ่อมบำรุงบนคลาวด์สำหรับโรงงาน SME อาคาร โรงแรม และองค์กรที่มีเครื่องจักรหรืออุปกรณ์ต้องดูแล ผู้ใช้แจ้งซ่อมผ่าน QR code หรือ LINE ระบบสร้าง work order และส่งให้ช่างผ่าน mobile app ช่างอัปเดตสถานะ แนบรูป และบันทึกอะไหล่ที่ใช้ ระบบตั้งรอบ PM อัตโนมัติ ตัดสต็อกอะไหล่ และสรุป KPI เช่น downtime, MTTR, MTBF ให้ผู้บริหาร รายได้มาจากค่าสมาชิกรายเดือนแบ่งตามแพ็กเกจ ค่า setup และ add-on โดยคาดว่าจะคืนทุนภายในประมาณ 1.5–3 ปี</p>
+<div class="row"><span class="small mut">ใช้ใส่ช่อง description ได้เลย</span><button type="button" id="copyBtn">คัดลอก</button></div>
+</div>
+</div>
+<div class="r" aria-label="ตัวอย่าง work order">
+<div class="wo">
+<div class="top"><span>WO-1024 · อาคาร B ชั้น 3</span><span class="pill" id="woPill">กำลังซ่อม</span></div>
+<div class="ttl">แอร์ห้องประชุม 302 ไม่เย็น</div>
+<div class="small mut">Asset: AC-B3-07 · ความสำคัญ: สูง</div>
+<ol class="steps" id="steps">
+<li><span class="dot">1</span>แจ้งซ่อมผ่าน QR<span class="t">09:12</span></li>
+<li><span class="dot">2</span>หัวหน้ามอบงานให้ช่าง<span class="t">09:20</span></li>
+<li><span class="dot">3</span>ช่างรับงานบนมือถือ<span class="t">09:31</span></li>
+<li><span class="dot">4</span>ซ่อม · เบิกอะไหล่<span class="t">10:05</span></li>
+<li><span class="dot">5</span>ปิดงาน · ผู้แจ้งยืนยัน<span class="t">11:40</span></li>
+</ol>
+</div>
+</div>
+</div>
+</header>
+
+<style>
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:f;margin-top:18px}
+.flow div{border:1.5px solid var(--line);border-radius:12px;padding:14px;position:relative}
+.flow div::before{counter-increment:f;content:counter(f);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--em);color:#fff;font-weight:800;font-size:14px;margin-bottom:8px}
+.flow b{display:block}
+@media(max-width:860px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.flow{grid-template-columns:1fr}}
+</style>
+<section class="band" id="what"><div class="wrap">
+<h2>คืออะไร: ระบบที่เปลี่ยนงานซ่อมจากกระดาษและไลน์กลุ่ม มาเป็นข้อมูลที่ติดตามได้</h2>
+<p>CMMS (Computerized Maintenance Management System) คือซอฟต์แวร์จัดการงานซ่อมบำรุง เมื่อให้บริการแบบ SaaS ลูกค้าจ่ายค่าสมาชิกแล้วใช้งานผ่าน browser หรือ app ได้ทันที ผู้ให้บริการดูแล server, update และ backup ให้ทั้งหมด ลูกค้าหลายรายใช้ระบบเดียวกันแบบ multi-tenant โดยข้อมูลแยกกัน</p>
+<div class="flow">
+<div><b>แจ้งซ่อม</b><span class="small mut">สแกน QR ที่ตัวเครื่อง หรือแจ้งผ่าน LINE / เว็บ</span></div>
+<div><b>สร้าง work order</b><span class="small mut">ระบบจัดลำดับความสำคัญ แล้วหัวหน้ามอบงาน</span></div>
+<div><b>ช่างลงมือ</b><span class="small mut">รับงานบน app ถ่ายรูป เบิกอะไหล่ บันทึกเวลา</span></div>
+<div><b>ปิดงาน</b><span class="small mut">ผู้แจ้งยืนยัน ระบบเก็บประวัติลง asset</span></div>
+<div><b>วิเคราะห์</b><span class="small mut">Dashboard ค่าใช้จ่าย, downtime, MTTR, MTBF</span></div>
+</div>
+<p class="small mut" style="margin-top:14px">ควบคู่กันคือรอบ PM: ระบบสร้าง work order ล่วงหน้าตามเวลา (เช่น ทุก 3 เดือน) หรือตามชั่วโมงการใช้งาน เพื่อซ่อมก่อนเสีย</p>
+</div></section>
+
+<style>.pinkband{background:var(--pk)}.pinkband .box{border-color:transparent}</style>
+<section class="band pinkband" id="who"><div class="wrap">
+<h2>เพื่อใคร: แก้ปัญหาที่ทีมซ่อมบำรุงเจอทุกวัน</h2>
+<div class="grid">
+<div class="box"><h3>งานหลุด ตามไม่ได้</h3><p>แจ้งซ่อมผ่านโทรศัพท์หรือไลน์กลุ่ม ข้อความจมหาย ไม่รู้ว่าใครรับงาน เสร็จหรือยัง</p></div>
+<div class="box"><h3>เครื่องเสียกะทันหัน</h3><p>ไม่มีรอบ PM ที่ชัดเจน รอให้เสียแล้วค่อยซ่อม ทำให้ไลน์ผลิตหยุดและค่าซ่อมแพงขึ้น</p></div>
+<div class="box"><h3>อะไหล่ขาด/ล้น</h3><p>ไม่รู้สต็อกจริง ต้องรออะไหล่ หรือซื้อซ้ำจนเงินจมในคลัง</p></div>
+<div class="box"><h3>ไม่มีข้อมูลตัดสินใจ</h3><p>ผู้บริหารไม่รู้ว่าเครื่องไหนกินงบที่สุด ควรซ่อมต่อหรือเปลี่ยนใหม่ และใช้ประกอบ audit (เช่น ISO) ได้ยาก</p></div>
+</div>
+</div></section>
+
+<style>
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:11px 12px;border-bottom:1.5px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap}
+</style>
+<section class="band" id="target"><div class="wrap">
+<h2>กลุ่มเป้าหมาย: เริ่มที่ SME ที่ยังใช้ Excel และกระดาษ</h2>
+<p>ระบบ CMMS ระดับ enterprise (เช่น SAP PM, IBM Maximo) แพงและซับซ้อนเกินไปสำหรับองค์กรขนาดกลาง-เล็ก ช่องว่างนี้คือโอกาส: ระบบภาษาไทย ราคาจ่ายรายเดือน เชื่อม LINE ได้ และเริ่มใช้ได้ในไม่กี่วัน</p>
+<table class="stack">
+<thead><tr><th>กลุ่มลูกค้า</th><th>สิ่งที่ต้องดูแล</th><th>สิ่งที่อยากได้มากที่สุด</th><th>ลำดับ</th></tr></thead>
+<tbody>
+<tr><td><b>โรงงาน SME</b></td><td>เครื่องจักร สายพาน ระบบไฟ</td><td>ลด downtime, รอบ PM, คุมอะไหล่</td><td>กลุ่มแรก</td></tr>
+<tr><td><b>อาคาร / คอนโด / นิติบุคคล</b></td><td>ลิฟต์ แอร์ ปั๊มน้ำ ระบบดับเพลิง</td><td>แจ้งซ่อมจากลูกบ้านผ่าน QR/LINE</td><td>กลุ่มแรก</td></tr>
+<tr><td><b>โรงแรม / รีสอร์ท</b></td><td>ห้องพัก แอร์ สระว่ายน้ำ</td><td>ซ่อมเร็วก่อนแขกเข้า, ประวัติรายห้อง</td><td>ขยายต่อ</td></tr>
+<tr><td><b>โรงพยาบาล / คลินิก</b></td><td>เครื่องมือแพทย์</td><td>รอบสอบเทียบ (calibration), เอกสาร audit</td><td>ขยายต่อ</td></tr>
+<tr><td><b>มหาวิทยาลัย / หน่วยงาน</b></td><td>อาคารเรียน ห้องแล็บ</td><td>รวมงานแจ้งซ่อมหลายอาคาร</td><td>ขยายต่อ</td></tr>
+<tr><td><b>ร้านค้าแบบเครือข่าย</b></td><td>อุปกรณ์หลายสาขา</td><td>ดูภาพรวมทุกสาขา, จัดการผู้รับเหมา</td><td>ขยายต่อ</td></tr>
+</tbody></table>
+<p class="small mut" style="margin-top:12px">ผู้ใช้ในองค์กรเดียวมี 4 บทบาท: ผู้แจ้งซ่อม (พนักงาน/ลูกบ้าน), ช่าง, หัวหน้าซ่อมบำรุง และผู้บริหาร ส่วนคนตัดสินใจซื้อมักเป็นหัวหน้าฝ่ายซ่อมบำรุงหรือผู้จัดการโรงงาน/อาคาร</p>
+</div></section>
+
+<style>
+.mods{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.mod{border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card)}
+.mod h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:6px}
+.mod ul{margin:0;padding-left:18px;font-size:15px;color:var(--mut)}
+.lv{font-size:12.5px;font-weight:600;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.lv.core{background:var(--em);color:#fff}.lv.pro{background:var(--pk);color:var(--ink)}.lv.add{border:1.5px solid var(--line)}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px;font-size:14px}
+</style>
+<section class="band" id="modules"><div class="wrap">
+<h2>Modules: 11 ส่วนของระบบ แบ่งตามแพ็กเกจ</h2>
+<div class="legend"><span class="lv core">Core</span> ทุกแพ็กเกจ <span class="lv pro">Pro</span> แพ็กเกจกลางขึ้นไป <span class="lv add">Add-on</span> ซื้อเพิ่ม</div>
+<div class="mods" id="mods"></div>
+</div></section>
+
+<style>
+#bm{background:var(--em);color:#fff}
+#bm .mut{color:rgba(255,255,255,.85)}
+.canvas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:auto auto auto;gap:8px}
+.cv{background:var(--bg);color:var(--ink);border-radius:12px;padding:14px}
+.cv h3{font-size:15px;margin-bottom:6px}.cv ul{margin:0;padding-left:17px;font-size:14px;line-height:1.5}
+.c-kp{grid-column:1;grid-row:1/3}.c-ka{grid-column:2;grid-row:1}.c-kr{grid-column:2;grid-row:2}
+.c-vp{grid-column:3;grid-row:1/3;background:var(--pk)}.c-cr{grid-column:4;grid-row:1}.c-ch{grid-column:4;grid-row:2}
+.c-cs{grid-column:5;grid-row:1/3}.c-co{grid-column:1/3;grid-row:3}.c-rs{grid-column:3/6;grid-row:3}
+@media(max-width:860px){.canvas{grid-template-columns:1fr 1fr}.canvas .cv{grid-column:auto;grid-row:auto}.c-vp{grid-column:1/-1!important}}
+@media(max-width:480px){.canvas{grid-template-columns:1fr}}
+</style>
+<section class="band" id="bm"><div class="wrap">
+<h2>Business Model Canvas</h2>
+<p class="mut">ภาพรวมธุรกิจใน 9 ช่อง ช่องสีชมพูตรงกลางคือคุณค่าหลักที่ขายให้ลูกค้า</p>
+<div class="canvas">
+<div class="cv c-kp"><h3>Key Partners</h3><ul><li>Cloud provider (AWS / GCP)</li><li>LINE OA / Messaging API</li><li>ตัวแทนขายอุปกรณ์อุตสาหกรรม</li><li>ผู้ขายเซนเซอร์ IoT</li><li>บริษัทบริหารอาคาร</li></ul></div>
+<div class="cv c-ka"><h3>Key Activities</h3><ul><li>พัฒนาและดูแลระบบ</li><li>Onboarding และ training ลูกค้า</li><li>ขายและการตลาด B2B</li></ul></div>
+<div class="cv c-kr"><h3>Key Resources</h3><ul><li>ทีม dev + customer success</li><li>Platform แบบ multi-tenant</li><li>ข้อมูลการซ่อมของลูกค้า</li></ul></div>
+<div class="cv c-vp"><h3>Value Proposition</h3><ul><li>งานซ่อมไม่หลุด ติดตามได้ทุกขั้น</li><li>ลด downtime ด้วยรอบ PM อัตโนมัติ</li><li>ภาษาไทย ใช้ง่าย แจ้งผ่าน QR/LINE</li><li>จ่ายรายเดือน ไม่ต้องลงทุน server</li><li>รายงานพร้อมใช้ประกอบ audit</li></ul></div>
+<div class="cv c-cr"><h3>Customer Relationships</h3><ul><li>Free trial 14–30 วัน</li><li>Self-service + ทีมช่วย onboard</li><li>Support ผ่าน LINE / แชท</li></ul></div>
+<div class="cv c-ch"><h3>Channels</h3><ul><li>เว็บไซต์ + SEO + Facebook/LinkedIn</li><li>งานแสดงสินค้าอุตสาหกรรม</li><li>Partner / reseller</li><li>Direct sales สำหรับ enterprise</li></ul></div>
+<div class="cv c-cs"><h3>Customer Segments</h3><ul><li>โรงงาน SME</li><li>อาคาร / คอนโด</li><li>โรงแรม</li><li>โรงพยาบาล / คลินิก</li><li>สถานศึกษา / หน่วยงาน</li></ul></div>
+<div class="cv c-co"><h3>Cost Structure</h3><ul><li>เงินเดือนทีม (ส่วนใหญ่ของต้นทุน)</li><li>Cloud, domain, เครื่องมือ dev</li><li>การตลาดและงานขาย</li><li>Support และค่าใช้จ่ายสำนักงาน</li></ul></div>
+<div class="cv c-rs"><h3>Revenue Streams</h3><ul><li>ค่าสมาชิกรายเดือน/รายปีตามแพ็กเกจ (รายได้หลัก, recurring)</li><li>ค่า setup / ย้ายข้อมูล / training ครั้งแรก</li><li>Add-on: IoT, predictive maintenance, API, white-label</li><li>งาน customize สำหรับลูกค้า enterprise</li></ul></div>
+</div>
+</div></section>
+
+<style>
+.plans{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.plan{border:1.5px solid var(--line);border-radius:16px;padding:20px;background:var(--card)}
+.plan.hl{border:2px solid var(--em)}
+.price{font-size:clamp(28px,3vw,34px);font-weight:800;line-height:1.1;white-space:nowrap}
+.price small{font-size:15px;font-weight:400;color:var(--mut)}
+.plan ul{padding-left:18px;margin:12px 0 0;font-size:15px}
+.note{font-size:13.5px;color:var(--mut);border-left:3px solid var(--pk);padding-left:10px;margin:14px 0 0}
+</style>
+<section class="band" id="revenue"><div class="wrap">
+<h2>การได้มาซึ่งรายได้: ค่าสมาชิกรายเดือนเป็นหลัก เสริมด้วย setup และ add-on</h2>
+<p>จุดแข็งของ SaaS คือรายได้ประจำ (recurring revenue): ลูกค้า 1 รายจ่ายต่อเนื่องทุกเดือน ยิ่งลูกค้าสะสมมาก รายได้ยิ่งโตแบบทบ ขณะที่ต้นทุนเพิ่มช้ากว่ามาก</p>
+<div class="plans">
+<div class="plan"><h3>Starter</h3><div class="price">1,490 ฿<small> /เดือน</small></div><div class="small mut">อาคาร/โรงงานเล็ก</div><ul><li>5 ผู้ใช้, 100 assets</li><li>Work order, แจ้งซ่อม QR</li><li>PM พื้นฐาน, mobile app</li></ul></div>
+<div class="plan hl"><h3>Pro <span class="pill" style="background:var(--em);color:#fff">ขายได้มากสุด</span></h3><div class="price">3,990 ฿<small> /เดือน</small></div><div class="small mut">โรงงาน SME, โรงแรม</div><ul><li>20 ผู้ใช้, 1,000 assets</li><li>อะไหล่/คลัง, ผู้รับเหมา</li><li>Dashboard KPI, แจ้งเตือน LINE</li></ul></div>
+<div class="plan"><h3>Enterprise</h3><div class="price">12,000+ ฿<small> /เดือน</small></div><div class="small mut">หลายสาขา / หลายโรงงาน</div><ul><li>ไม่จำกัดผู้ใช้</li><li>API, SSO, หลาย site</li><li>SLA และทีมดูแลเฉพาะ</li></ul></div>
+</div>
+<table class="stack" style="margin-top:22px">
+<thead><tr><th>รายได้เสริม</th><th>รูปแบบ</th><th class="n">ราคาโดยประมาณ</th></tr></thead>
+<tbody>
+<tr><td>Setup + ย้ายข้อมูล asset</td><td>จ่ายครั้งเดียวตอนเริ่ม</td><td class="n">5,000–30,000 ฿</td></tr>
+<tr><td>Training ทีมช่าง</td><td>ครั้งละ / รอบ</td><td class="n">3,000–10,000 ฿</td></tr>
+<tr><td>IoT / Predictive maintenance</td><td>Add-on รายเดือน</td><td class="n">+1,500–5,000 ฿</td></tr>
+<tr><td>ส่วนลดจ่ายรายปี</td><td>จ่ายล่วงหน้า 12 เดือน</td><td class="n">ลด 15–20%</td></tr>
+</tbody></table>
+<p class="note">ราคาและตัวเลขทั้งหมดในหน้านี้เป็นสมมติฐานเพื่อประกอบการศึกษา ไม่ใช่ราคาตลาดจริง</p>
+</div></section>
+
+<section class="band pinkband" id="cost"><div class="wrap">
+<h2>ต้นทุน: ลงทุนก้อนแรกเพื่อสร้าง MVP แล้วจ่ายค่าดำเนินงานรายเดือน</h2>
+<div class="grid">
+<div class="box"><h3>เงินลงทุนเริ่มต้น ~1.2 ล้านบาท</h3>
+<table><tbody>
+<tr><td>ทีม dev 4 คน × 6 เดือน (MVP)</td><td class="n">840,000</td></tr>
+<tr><td>UX/UI design</td><td class="n">120,000</td></tr>
+<tr><td>Infra, เครื่องมือ, จดบริษัท/กฎหมาย</td><td class="n">90,000</td></tr>
+<tr><td>การตลาดช่วงเปิดตัว</td><td class="n">150,000</td></tr>
+<tr><td><b>รวม</b></td><td class="n"><b>1,200,000</b></td></tr>
+</tbody></table></div>
+<div class="box"><h3>ค่าดำเนินงาน ~150,000 บาท/เดือน</h3>
+<table><tbody>
+<tr><td>ทีม dev + support 3 คน</td><td class="n">105,000</td></tr>
+<tr><td>Cloud (server, DB, storage)</td><td class="n">12,000</td></tr>
+<tr><td>การตลาด/โฆษณา</td><td class="n">25,000</td></tr>
+<tr><td>อื่นๆ (LINE API, software)</td><td class="n">8,000</td></tr>
+<tr><td><b>รวม</b></td><td class="n"><b>150,000</b></td></tr>
+</tbody></table></div>
+</div>
+</div></section>
+
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;align-items:start}
+.ctl label{display:block;font-size:14.5px;margin-bottom:14px}
+.ctl .v{float:right;font-weight:700;white-space:nowrap}
+.ctl input{width:100%;accent-color:var(--em);height:28px}
+.presets{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.presets button{background:transparent;color:var(--ink);border-color:var(--line);min-height:40px;padding:0 12px;font-size:14px}
+.presets button[aria-pressed=true]{background:var(--em);border-color:var(--em);color:#fff}
+.big{font-size:clamp(40px,6vw,64px);font-weight:800;line-height:1}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.kpis div{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.kpis b{display:block;font-size:19px;white-space:nowrap}
+.kpis span{font-size:13px;color:var(--mut)}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:760px){.calc{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}}
+</style>
+<section class="band" id="payback"><div class="wrap">
+<h2>การคืนทุน: ปรับสมมติฐานแล้วดูว่าทุนกลับมาเดือนไหน</h2>
+<div class="calc">
+<div class="ctl">
+<div class="presets" role="group" aria-label="สถานการณ์">
+<button type="button" data-p="0">ระวัง</button><button type="button" data-p="1">ปกติ</button><button type="button" data-p="2">ดี</button>
+</div>
+<label>ลูกค้าใหม่ต่อเดือน <span class="v" id="vN"></span><input type="range" id="iN" min="1" max="20" step="1"></label>
+<label>รายได้เฉลี่ยต่อลูกค้า (ARPU) <span class="v" id="vA"></span><input type="range" id="iA" min="1000" max="8000" step="100"></label>
+<label>อัตราลูกค้ายกเลิก (churn) / เดือน <span class="v" id="vC"></span><input type="range" id="iC" min="0" max="6" step="0.5"></label>
+<label>ค่าดำเนินงานต่อเดือน <span class="v" id="vO"></span><input type="range" id="iO" min="80000" max="300000" step="5000"></label>
+<label>เงินลงทุนเริ่มต้น <span class="v" id="vI"></span><input type="range" id="iI" min="500000" max="3000000" step="50000"></label>
+<p class="small mut">ค่า setup คิด 5,000 บาทต่อลูกค้าใหม่ คำนวณ 60 เดือน แบบง่าย: ค่าดำเนินงานคงที่ ไม่เพิ่มตามจำนวนลูกค้า กำไรช่วงปลายจึงสูงกว่าความจริง</p>
+</div>
+<div>
+<div class="small mut">คืนทุนในเดือนที่</div>
+<div class="big" id="res" aria-live="polite">–</div>
+<div class="kpis">
+<div><b id="kB">–</b><span>เริ่มมีกำไรรายเดือน</span></div>
+<div><b id="kL">–</b><span>ลูกค้าที่ต้องมีเพื่อจุดคุ้มทุนรายเดือน</span></div>
+<div><b id="k5">–</b><span>กำไรสะสมเมื่อครบ 5 ปี</span></div>
+</div>
+<div class="fig"><svg id="ch" role="img" aria-label="กราฟกระแสเงินสดสะสม 60 เดือน"></svg></div>
+<p class="small mut">เส้นสีเขียว = เงินสดสะสม (ติดลบคือยังไม่คืนทุน) · จุดชมพู = เดือนที่คืนทุน</p>
+</div>
+</div>
+</div></section>
+
+<style>
+.vd{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.vd .box h3{display:flex;gap:8px;align-items:center}
+.vd ul{margin:0;padding-left:18px}
+.yes{border-color:var(--em)!important}
+footer{padding:24px max(5vw,16px);border-top:1.5px solid var(--line);font-size:13.5px;color:var(--mut)}
+</style>
+<section class="band" id="verdict"><div class="wrap">
+<h2>คุ้มลงทุนไหม: คุ้ม ถ้าได้ลูกค้าราว 6–8 รายต่อเดือนและ churn ต่ำ</h2>
+<p>ในกรณีปกติ (ลูกค้าใหม่ 8 ราย/เดือน, ARPU 3,000 บาท, churn 2%) โปรเจกต์ใช้ทุนประมาณ 1.2 ล้านบาท และคืนทุนในราว 17 เดือน (ประมาณ 1.5 ปี) หลังจากนั้นกำไรโตเร็วเพราะรายได้สะสมทุกเดือนแต่ต้นทุนแทบคงที่ ถ้าหาลูกค้าได้เพียง 4 ราย/เดือน จะคืนทุนช้าลงเป็นราว 3 ปี (33–40 เดือน) จึงควรใช้ตัวคำนวณด้านบนทดสอบหลายสถานการณ์</p>
+<div class="vd">
+<div class="box yes"><h3>เหตุผลที่คุ้ม</h3><ul>
+<li>Recurring revenue คาดการณ์รายได้ได้</li>
+<li>Gross margin สูง (ต้นทุน cloud ต่อลูกค้าต่ำ)</li>
+<li>เมื่อใช้แล้ว ข้อมูล asset อยู่ในระบบ ลูกค้าเปลี่ยนเจ้ายาก</li>
+<li>SME ไทยจำนวนมากยังใช้กระดาษ/Excel ตลาดยังเปิด</li>
+<li>ต่อยอด IoT / predictive maintenance ได้</li>
+</ul></div>
+<div class="box"><h3>ความเสี่ยงที่ต้องระวัง</h3><ul>
+<li>คู่แข่งต่างประเทศ เช่น UpKeep, MaintainX, Fiix, Limble</li>
+<li>วงจรขาย B2B ยาว ลูกค้าตัดสินใจช้า</li>
+<li>ช่างบางกลุ่มไม่ถนัดใช้ app ต้องทำให้ง่ายมาก</li>
+<li>Churn สูงถ้า onboarding ไม่ดี</li>
+<li>ต้องดูแลความปลอดภัยข้อมูลและ PDPA</li>
+</ul></div>
+<div class="box"><h3>ตัวชี้วัดที่ต้องติดตาม</h3><ul>
+<li>MRR (รายได้ประจำต่อเดือน) และอัตราเติบโต</li>
+<li>Churn rate ต่อเดือน</li>
+<li>CAC (ต้นทุนหาลูกค้า 1 ราย) เทียบ LTV</li>
+<li>เป้าหมาย LTV : CAC ≥ 3 : 1</li>
+<li>Trial → paid conversion</li>
+</ul></div>
+</div>
+</div></section>
+
+<footer><div class="wrap">Maintenance Management SaaS · สรุปประกอบวิชา Software Engineering · ตัวเลขทางการเงินเป็นสมมติฐาน</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const mods=[
+['Asset Management','core',['ทะเบียนเครื่องจักร/อุปกรณ์ + QR code','ประวัติซ่อม คู่มือ รูป warranty','โครงสร้าง site › อาคาร › ห้อง']],
+['Work Order','core',['สร้าง มอบหมาย ติดตามสถานะ','ลำดับความสำคัญ และ checklist','แนบรูปก่อน/หลังซ่อม, เวลาที่ใช้']],
+['Maintenance Request','core',['แจ้งซ่อมผ่าน QR / เว็บ / LINE','ผู้แจ้งไม่ต้องมีบัญชี','ติดตามสถานะงานที่แจ้ง']],
+['Preventive Maintenance','core',['รอบตามเวลา หรือตามชั่วโมงใช้งาน','สร้าง work order อัตโนมัติ','ปฏิทินงาน PM']],
+['Mobile App (ช่าง)','core',['รับงาน อัปเดตสถานะ ถ่ายรูป','ใช้ offline ได้ ซิงก์ทีหลัง','สแกน QR เปิดประวัติเครื่อง']],
+['Notification','core',['แจ้งเตือน LINE / email / push','เตือนงานเลยกำหนด','สรุปงานรายวันให้หัวหน้า']],
+['Inventory / Spare Parts','pro',['สต็อกอะไหล่ ตัดอัตโนมัติจากงาน','จุดสั่งซื้อขั้นต่ำ','ใบขอซื้อ (PR/PO)']],
+['Vendor & Contractor','pro',['ทะเบียนผู้รับเหมา สัญญา MA','มอบงานให้ภายนอก','ประเมินผลงานผู้รับเหมา']],
+['Reports & Dashboard','pro',['Downtime, MTTR, MTBF','ค่าใช้จ่ายต่อ asset / แผนก','Export Excel / PDF']],
+['Admin & Billing','core',['ผู้ใช้ บทบาท สิทธิ์ (RBAC)','Multi-tenant แยกข้อมูลลูกค้า','จัดการแพ็กเกจและใบแจ้งหนี้']],
+['IoT & Predictive','add',['รับค่าเซนเซอร์ (อุณหภูมิ สั่น)','สร้างงานเมื่อค่าเกินเกณฑ์','คาดการณ์เครื่องเสียล่วงหน้า']]
+];
+const lvTxt={core:'Core',pro:'Pro',add:'Add-on'};
+$('mods').innerHTML=mods.map(([t,l,b])=>`<div class="mod"><h3>${t}<span class="lv ${l}">${lvTxt[l]}</span></h3><ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+// work order card animation
+const lis=[...document.querySelectorAll('#steps li')],pills=['แจ้งแล้ว','มอบงานแล้ว','รับงานแล้ว','กำลังซ่อม','ปิดงาน'];
+let step=3;
+const paint=()=>{lis.forEach((li,i)=>{li.className=i<step?'on':i===step?'now':''});$('woPill').textContent=pills[Math.min(step,4)]};
+paint();
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{step=(step+1)%6;paint()},1600);
+
+// copy description
+$('copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('descText').textContent);$('copyBtn').textContent='คัดลอกแล้ว'}catch(e){const r=document.createRange();r.selectNodeContents($('descText'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('copyBtn').textContent='เลือกข้อความแล้ว กด Ctrl+C'}setTimeout(()=>$('copyBtn').textContent='คัดลอก',2500)});
+
+// payback calculator
+const P=[{n:4,a:2800,c:3,o:150000,i:1200000},{n:8,a:3000,c:2,o:150000,i:1200000},{n:12,a:3300,c:1.5,o:160000,i:1200000}];
+const ins={n:$('iN'),a:$('iA'),c:$('iC'),o:$('iO'),i:$('iI')};
+const SETUP=5000,M=60;
+function sim(p){let cust=0,cum=-p.i,pay=null,be=null;const pts=[cum];
+for(let m=1;m<=M;m++){cust=cust*(1-p.c/100)+p.n;const prof=cust*p.a+p.n*SETUP-p.o;cum+=prof;
+if(be===null&&prof>0)be=m;if(pay===null&&cum>=0)pay=m;pts.push(cum)}
+return{pts,pay,be,cum}}
+let last=null;
+const ch=$('ch');
+function draw(){if(!last)return;const W=ch.clientWidth,H=ch.clientHeight;if(!W)return;
+const pts=last.pts,mn=Math.min(...pts),mx=Math.max(0,...pts),pl=W<520?8:62,pr=10,pt=12,pb=26;
+const x=i=>pl+i/M*(W-pl-pr),y=v=>pt+(mx-v)/((mx-mn)||1)*(H-pt-pb);
+let g='';
+const ticks=5;for(let k=0;k<=ticks;k++){const v=mn+(mx-mn)*k/ticks;g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/>`;if(W>=520)g+=`<text x="${pl-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--mut)">${(v/1e6).toFixed(1)}M</text>`}
+g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(0)}" y2="${y(0)}" stroke="var(--ink)" stroke-width="1.5"/>`;
+for(let m=0;m<=M;m+=12)g+=`<text x="${x(m)}" y="${H-6}" text-anchor="middle" font-size="12" fill="var(--mut)">${W<520?m:'เดือน '+m}</text>`;
+const d=pts.map((v,i)=>`${i?'L':'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('');
+g+=`<path d="${d}L${x(M)},${y(0)}L${x(0)},${y(0)}Z" fill="var(--em)" opacity=".12"/><path d="${d}" fill="none" stroke="var(--em)" stroke-width="3"/>`;
+if(last.pay)g+=`<circle cx="${x(last.pay)}" cy="${y(0)}" r="8" fill="#ff8fab" stroke="var(--bg)" stroke-width="3"/>`;
+ch.innerHTML=g}
+const ro=new ResizeObserver(draw);ro.observe(ch);
+function upd(){const p={n:+ins.n.value,a:+ins.a.value,c:+ins.c.value,o:+ins.o.value,i:+ins.i.value};
+$('vN').textContent=p.n+' ราย';$('vA').textContent=fmt(p.a)+' ฿';$('vC').textContent=p.c+'%';$('vO').textContent=fmt(p.o)+' ฿';$('vI').textContent=fmt(p.i)+' ฿';
+last=sim(p);
+$('res').textContent=last.pay?`${last.pay} (≈${(last.pay/12).toFixed(1)} ปี)`:'เกิน 5 ปี';
+$('kB').textContent=last.be?'เดือนที่ '+last.be:'ไม่ถึง';
+$('kL').textContent=Math.ceil(p.o/p.a)+' ราย';
+$('k5').textContent=(last.cum>=0?'':'−')+fmt(Math.abs(last.cum))+' ฿';
+document.querySelectorAll('.presets button').forEach(b=>b.setAttribute('aria-pressed',JSON.stringify(P[b.dataset.p])===JSON.stringify(p)));
+draw()}
+function setP(k){const p=P[k];for(const key in ins)ins[key].value=p[key];upd()}
+document.querySelectorAll('.presets button').forEach(b=>b.addEventListener('click',()=>setP(b.dataset.p)));
+Object.values(ins).forEach(el=>el.addEventListener('input',upd));
+setP(1);
+// self-check: base case must pay back within 5 years
+console.assert(sim(P[1]).pay>0&&sim(P[1]).pay<=60,'base payback');
+}
+</script>
+</body>
+</html>
